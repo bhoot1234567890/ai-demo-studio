@@ -1,0 +1,20 @@
+{
+  "name": "ai-demo-studio",
+  "private": true,
+  "description": "From a tested browser interaction to a locally narrated product demo.",
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "setup": "cd studio && bun install --frozen-lockfile --ignore-scripts && bun --bun x playwright install chromium && bun voice.ts --prepare",
+    "setup:visual": "cd studio && bun install --frozen-lockfile --ignore-scripts && bun --bun x playwright install chromium",
+    "capture": "bun studio/capture.ts",
+    "preview": "bun scripts/run.ts preview",
+    "demo": "bun scripts/run.ts render",
+    "verify": "cd studio && bun verify.ts Quickstart exports --decode",
+    "factory": "cd studio && bun finish.ts Sales all && bun verify.ts Sales exports --decode",
+    "library": "cd studio && bun library.ts",
+    "test": "bun test tests",
+    "audit": "bun studio/audit.ts",
+    "showcase": "bun scripts/showcase.ts",
+    "qa:player": "bun studio/test-player.ts"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "product": "Proofroom",
+  "title": "One tap to approve a cover",
+  "fixture": "index.html",
+  "scenes": [
+    {
+      "label": "Review",
+      "sec": 5,
+      "caption": "Can this cover go to print?",
+      "en": "Three proofs are waiting. Is this cover ready for print?",
+      "hi": "तीन प्रूफ़ बाकी हैं। क्या ये कवर छपने के लिए तैयार है?",
+      "expect": {
+        "#count": "3 pending",
+        "h1": "Field Notes",
+        "#status": "In review"
+      },
+      "from": [
+        0,
+        35,
+        1440
+      ],
+      "to": [
+        90,
+        141,
+        1260
+      ],
+      "focus": "#status"
+    },
+    {
+      "label": "Approve",
+      "sec": 5,
+      "caption": "Approve version 3.",
+      "en": "Check the version and the reviewer, then approve the cover.",
+      "hi": "वर्ज़न और नाम जाँचकर कवर को मंज़ूरी दीजिए।",
+      "expect": {
+        "#version": "Version 3",
+        "#action": "Approve cover"
+      },
+      "from": [
+        90,
+        141,
+        1260
+      ],
+      "to": [
+        690,
+        378,
+        742
+      ],
+      "click": "#action"
+    },
+    {
+      "label": "Queue",
+      "sec": 5,
+      "caption": "Three pending proofs drop to two.",
+      "en": "The cover is approved. Two proofs are left in the queue.",
+      "hi": "कवर मंज़ूर हो गया। अब सिर्फ़ दो प्रूफ़ बाकी हैं।",
+      "expect": {
+        "#status": "Approved",
+        "#count": "2 pending"
+      },
+      "from": [
+        672,
+        10,
+        766
+      ],
+      "to": [
+        721,
+        0,
+        719
+      ],
+      "focus": "#count"
+    },
+    {
+      "label": "Verify",
+      "sec": 5,
+      "caption": "Reload to check who approved it.",
+      "en": "Even after a reload, the page shows who approved version three.",
+      "hi": "पेज फिर खोलने पर भी मंज़ूरी देने वाले का नाम दिखता है।",
+      "reload": true,
+      "expect": {
+        "#note": "Version 3 approved by Alex Chen",
+        "#status": "Approved",
+        "#count": "2 pending"
+      },
+      "from": [
+        80,
+        167,
+        1290
+      ],
+      "to": [
+        710,
+        412,
+        705
+      ],
+      "focus": "#note"
+    }
+  ]
+}

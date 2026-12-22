@@ -1,0 +1,145 @@
+[
+  {
+    "id": "B1",
+    "sec": 5,
+    "label": "PRODUCTION READINESS",
+    "caption": "Check the evidence behind each approval.",
+    "en": "Before cutting starts, who signed off on the sample?",
+    "hi": "कटिंग से पहले किसने सैंपल की मंज़ूरी दी?",
+    "offset": 0,
+    "chSec": 45,
+    "afterTitle": false,
+    "lines": ["Who signed", "off?"],
+    "tag": ["SOP GATES", "16", "AD-TS-2001", "PRE-CUTTING   /   CHECKLIST"],
+    "lime": true
+  },
+  {
+    "id": "B2",
+    "sec": 5,
+    "label": "02   /   T-SHIRTS",
+    "caption": "A different order. A different risk.",
+    "en": "This order for eighteen thousand T-shirts is already marked at risk.",
+    "hi": "अठारह हज़ार टी शर्ट के इस ऑर्डर पर खतरे का संकेत है।",
+    "offset": 5,
+    "chSec": 45,
+    "afterTitle": true,
+    "img": "style",
+    "from": [253, 87, 1158],
+    "to": [263, 242, 573],
+    "mark": [
+      [648, 307, 89, 45, 2.14],
+      [292, 431, 153, 57, 1.4, 3.5]
+    ]
+  },
+  {
+    "id": "B3",
+    "sec": 6,
+    "label": "02   /   APPROVALS",
+    "caption": "16 checks. Each has an owner.",
+    "en": "Open the checklist. Sixteen checks show which documents the team still needs.",
+    "hi": "चेकलिस्ट खोलिए। सोलह जाँचों में देखिए कि कौन से दस्तावेज़ अभी बाकी हैं।",
+    "offset": 10,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "line-SOP",
+    "from": [250, 73, 1172],
+    "to": [262, 94, 831],
+    "mark": [
+      [382, 103, 148, 54, 0.32, 1.15],
+      [280, 178, 594, 71, 1.94],
+      [279, 261, 311, 44, 3.54]
+    ]
+  },
+  {
+    "id": "B4",
+    "sec": 6,
+    "label": "02   /   APPROVALS",
+    "caption": "The buyer’s purchase order is on file.",
+    "en": "The merchandiser cleared the purchase order check. You can see who did it and when.",
+    "hi": "मर्चेंडाइज़र ने खरीद ऑर्डर की जाँच पूरी की। नाम और तारीख दोनों दर्ज हैं।",
+    "offset": 16,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "line-SOP",
+    "from": [263, 282, 1151],
+    "to": [274, 328, 567],
+    "mark": [
+      [301, 360, 330, 66, 1.44, 3.3],
+      [302, 477, 250, 63, 3.29]
+    ]
+  },
+  {
+    "id": "B5",
+    "sec": 6,
+    "label": "02   /   APPROVALS",
+    "caption": "Why was the fit check overridden?",
+    "en": "The fit sheet is still due. The department head recorded the buyer’s email as the reason for an override.",
+    "hi": "फ़िट शीट अभी बाकी है। विभाग प्रमुख ने छूट की वजह में खरीदार के ईमेल का ज़िक्र किया।",
+    "offset": 22,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "line-SOP",
+    "from": [394, 286, 916],
+    "to": [501, 330, 723],
+    "mark": [
+      [892, 367, 116, 39, 1.24, 3.1],
+      [679, 536, 335, 68, 2.72]
+    ]
+  },
+  {
+    "id": "B6",
+    "sec": 5,
+    "label": "02   /   OPEN ACTIONS",
+    "caption": "Size comments are still pending.",
+    "en": "Size comments are pending. Merchandising owns that follow-up.",
+    "hi": "साइज़ पर राय आनी बाकी है। इसकी ज़िम्मेदारी मर्चेंडाइज़िंग की है।",
+    "offset": 28,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "line-SOP",
+    "from": [647, 308, 777],
+    "to": [934, 334, 499],
+    "mark": [
+      [1054, 365, 328, 59, 1.42, 3],
+      [1051, 426, 282, 59, 2.7]
+    ]
+  },
+  {
+    "id": "B7",
+    "sec": 6,
+    "label": "02   /   PRODUCTION TOTALS",
+    "caption": "18,000 cut. Half stitched.",
+    "en": "On the floor, all eighteen thousand pieces are cut. Only half have been stitched.",
+    "hi": "फ़्लोर पर अठारह हज़ार पीस कट चुके हैं। सिलाई अभी आधे पीस की हुई है।",
+    "offset": 33,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "line-counts",
+    "from": [252, 205, 1164],
+    "to": [263, 275, 724],
+    "mark": [
+      [281, 393, 222, 93, 1.55, 3.42],
+      [731, 398, 215, 78, 3.31]
+    ],
+    "height": [577, 663]
+  },
+  {
+    "id": "B8",
+    "sec": 6,
+    "label": "02   /   DELIVERY RISK",
+    "caption": "20 days left. Packing hasn’t started.",
+    "en": "With twenty days left, the projected finish is already past the delivery date.",
+    "hi": "बीस दिन बचे हैं। अनुमान है कि काम तय तारीख के बाद पूरा होगा।",
+    "offset": 39,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "style",
+    "from": [254, 259, 1160],
+    "to": [959, 405, 476],
+    "mark": [
+      [1015, 466, 104, 42, 1.77, 3.12],
+      [1015, 499, 369, 52, 3.11]
+    ],
+    "height": 608
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "C1",
+    "sec": 5,
+    "label": "THE SHOP FLOOR",
+    "caption": "A handoff from cutting to sewing.",
+    "en": "The sewing team needs another hundred and twenty pieces. Where are they?",
+    "hi": "सिलाई टीम को एक सौ बीस पीस और चाहिए। ये कहाँ रखे हैं?",
+    "offset": 0,
+    "chSec": 45,
+    "afterTitle": false,
+    "lines": ["Where are the", "next 120?"],
+    "tag": ["SEWING LINE", "01", "AD-TS-2001", "T-SHIRT   /   120 PCS"]
+  },
+  {
+    "id": "C2",
+    "sec": 3,
+    "label": "03   /   LINE PLANNING",
+    "caption": "Find style AD-TS-2001 on Line 1.",
+    "en": "Find the T-shirt on line one.",
+    "hi": "लाइन एक पर टी शर्ट ढूँढिए।",
+    "offset": 5,
+    "chSec": 45,
+    "afterTitle": true,
+    "rack": 3
+  },
+  {
+    "id": "C3",
+    "sec": 3.5,
+    "label": "03   /   READY FOR LOADING",
+    "caption": "Choose the order and sewing line.",
+    "en": "Select the order and the sewing line.",
+    "hi": "ऑर्डर और सिलाई लाइन चुनिए।",
+    "offset": 8,
+    "chSec": 45,
+    "afterTitle": false,
+    "rack": 6
+  },
+  {
+    "id": "C4",
+    "sec": 4.5,
+    "label": "03   /   RACK LOCATION",
+    "caption": "Record 120 pieces on rack R-07.",
+    "en": "Enter a hundred and twenty pieces, on rack R zero seven.",
+    "hi": "एक सौ बीस पीस और रैक आर ज़ीरो सात दर्ज कीजिए।",
+    "offset": 11.5,
+    "chSec": 45,
+    "afterTitle": false,
+    "rack": 9.5
+  },
+  {
+    "id": "C5",
+    "sec": 4,
+    "label": "03   /   RACK ENTRY",
+    "caption": "R-07 now appears beside the order.",
+    "en": "Save it. The rack now appears beside the order.",
+    "hi": "सेव करते ही ऑर्डर के साथ रैक भी दिखता है।",
+    "offset": 16,
+    "chSec": 45,
+    "afterTitle": false,
+    "rack": 14
+  },
+  {
+    "id": "C6",
+    "sec": 2,
+    "label": "03   /   ORDER DETAILS",
+    "caption": "Open the linked order.",
+    "en": "Open that order.",
+    "hi": "ऑर्डर खोलिए।",
+    "offset": 20,
+    "chSec": 45,
+    "afterTitle": false,
+    "rack": 18
+  },
+  {
+    "id": "C7",
+    "sec": 4,
+    "label": "03   /   ORDER DETAILS",
+    "caption": "The rack, line and quantity are on the order.",
+    "en": "The team can see exactly what to collect.",
+    "hi": "अब टीम को पता है कि कहाँ से कितने पीस लेने हैं।",
+    "offset": 22,
+    "chSec": 45,
+    "afterTitle": false,
+    "rack": 20
+  },
+  {
+    "id": "C8",
+    "sec": 5,
+    "label": "03   /   FLOOR WALLBOARD",
+    "caption": "How is the current shift doing?",
+    "en": "For a shift update, switch to the factory wallboard.",
+    "hi": "इस शिफ़्ट का हाल जानने के लिए फ़ैक्टरी वॉल बोर्ड देखिए।",
+    "offset": 26,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "wall",
+    "from": [240, 60, 1187],
+    "to": [250, 148, 1169],
+    "mark": [
+      [267, 185, 491, 62, 1.5, 3.35],
+      [945, 252, 459, 135, 3.18]
+    ],
+    "height": 623
+  },
+  {
+    "id": "C9",
+    "sec": 7,
+    "label": "03   /   LINE OUTPUT",
+    "caption": "Another run on Line 1. Target 350.",
+    "en": "On a different run, line one has finished three hundred and twenty pieces against a target of three hundred and fifty.",
+    "hi": "एक दूसरे रन में लाइन एक का लक्ष्य साढ़े तीन सौ है। अब तक तीन सौ बीस पीस बने हैं।",
+    "offset": 31,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "wall-dark",
+    "from": [252, 171, 1167],
+    "to": [267, 379, 570],
+    "mark": [
+      [288, 404, 241, 66, 1.3, 2.72],
+      [286, 474, 215, 84, 2.68]
+    ]
+  },
+  {
+    "id": "C10",
+    "sec": 7,
+    "label": "03   /   SHIFT CHECK",
+    "caption": "30 more pieces to reach the target.",
+    "en": "That leaves thirty pieces. The supervisor can check the gap before the next shift takes over.",
+    "hi": "तीस पीस और बनाने हैं। अगली शिफ़्ट से पहले सुपरवाइज़र यह अंतर देख सकते हैं।",
+    "offset": 38,
+    "chSec": 45,
+    "afterTitle": false,
+    "chart": {
+      "heading": "Line 1 today",
+      "total": 350,
+      "rows": [
+        ["Target", 350, "pcs"],
+        ["Output", 320, "pcs"],
+        ["Left to target", 30, "pcs"]
+      ]
+    }
+  }
+]

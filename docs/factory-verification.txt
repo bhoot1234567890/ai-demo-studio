@@ -1,0 +1,41 @@
+Demo Factory    /    Export verification
+
+Approvals  en  45s  1350 frames  11 captions  -13.7 LUFS  -1.5 dBTP
+Approvals  hi  45s  1350 frames  9 captions  -13.7 LUFS  -1.2 dBTP
+Copilot  en  30s  900 frames  7 captions  -13.9 LUFS  -1.3 dBTP
+Copilot  hi  30s  900 frames  5 captions  -13.9 LUFS  -1.5 dBTP
+Dispatch  en  45s  1350 frames  13 captions  -13.8 LUFS  -1.5 dBTP
+Dispatch  hi  45s  1350 frames  8 captions  -13.7 LUFS  -1.6 dBTP
+Fabric  en  45s  1350 frames  10 captions  -14.1 LUFS  -1 dBTP
+Fabric  hi  45s  1350 frames  8 captions  -13.8 LUFS  -1.6 dBTP
+Factory  en  180s  5400 frames  46 captions  -13.9 LUFS  -1 dBTP
+Factory  hi  180s  5400 frames  35 captions  -13.7 LUFS  -1.3 dBTP
+Floor  en  30s  900 frames  6 captions  -14.1 LUFS  -1.3 dBTP
+Floor  hi  30s  900 frames  5 captions  -13.9 LUFS  -1.7 dBTP
+Lifecycle  en  198s  5940 frames  52 captions  -13.9 LUFS  -1.4 dBTP
+Lifecycle  hi  198s  5940 frames  44 captions  -13.8 LUFS  -1.4 dBTP
+Overview  en  90s  2700 frames  22 captions  -13.9 LUFS  -1.5 dBTP
+Overview  hi  90s  2700 frames  18 captions  -13.8 LUFS  -1.6 dBTP
+Rack  en  28s  840 frames  8 captions  -13.8 LUFS  -1.6 dBTP
+Rack  hi  28s  840 frames  8 captions  -13.7 LUFS  -1.6 dBTP
+Sales  en  90s  2700 frames  21 captions  -13.9 LUFS  -1.3 dBTP
+Sales  hi  90s  2700 frames  16 captions  -13.7 LUFS  -1.4 dBTP
+ShopFloor  en  45s  1350 frames  12 captions  -14.1 LUFS  -1.4 dBTP
+ShopFloor  hi  45s  1350 frames  10 captions  -13.8 LUFS  -1.6 dBTP
+
+Verified Sales.en.mp4  5.7 MB
+Verified Sales.hi.mp4  5.7 MB
+
+Checked names, captions, player text and media tags of 2 items in Mobile
+Checked names, captions, player text and media tags of 45 items in Films
+Sampled 15 scenes of Sales
+Sampled 31 scenes of Lifecycle
+Sampled 5 scenes of Copilot
+Sampled 5 scenes of Floor
+Sampled 18 scenes of Overview
+Sampled 34 scenes of Factory
+Sampled 8 scenes of Rack
+
+"All editions, chapters, caption tracks, transcript, local file mode and language switch passed."
+
+No manufacturer name detected in checked labels, captions, metadata or OCR samples. Checks covered 46 source images and 116 exported scene samples. Sampled OCR can miss text. English and Hindi share the same picture.

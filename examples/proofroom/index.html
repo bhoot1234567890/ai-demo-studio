@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofroom • Field Notes</title>
+<style>
+ *{box-sizing:border-box}body{margin:0;font:18px/1.45 "Helvetica Neue",Arial,sans-serif;background:#f5f4f0;color:#182224}
+ main{width:1184px;margin:40px auto}
+ nav,.flex,.row{display:flex;align-items:center;justify-content:space-between}
+ nav{background:white;padding:21px calc(50% - 592px);border-bottom:1px solid #d9dad8}
+ .logo{font-size:26px;font-weight:740;letter-spacing:-1.2px;gap:12px}
+ .mono{font:600 14px/1.4 Menlo,monospace;letter-spacing:1.4px}
+ .counter{display:flex;gap:22px;font-weight:530;color:#4d5556}
+ #count{color:#234dc3}
+ .grid{display:grid;grid-template-columns:566px 1fr;gap:54px;background:white;border:1px solid #d4d9d8;border-radius:23px;overflow:hidden}
+ .art{background:#dfe4e6;padding:35px 64px;display:grid;place-items:center}
+ .art svg{width:386px;box-shadow:4px 10px 25px #18222435}
+ article{padding:48px 51px 43px 0}
+ h1{font-size:54px;letter-spacing:-2.1px;line-height:1.05;margin:26px 0 4px}
+ p{margin:11px 0 21px;color:#5c696d;font-size:21px}
+ .row{border-top:1px solid #e5e6e6;padding:21px 0}
+ .muted{color:#617174}
+ #status{background:#fff0d5;color:#904610;padding:7px 15px;border-radius:99px;font-size:17px;font-weight:600}
+ #action{width:100%;margin:15px 0 14px;display:flex;gap:10px;align-items:center;justify-content:center;background:#234be8;border-radius:13px;color:#fff;border:0;font:640 22px/1.5 "Helvetica Neue",Arial,sans-serif;padding:16px;cursor:pointer}
+ #action:hover{background:#1a3dc1}
+ #action:disabled{background:#e5f5e9;color:#17633d;cursor:default}
+ .approved #status{color:#125e38;background:#e5f5e9}
+ #note{font-size:17px;font-weight:510;color:#5c696d;min-height:25px}
+ .approved #note{color:#13593e}
+ b{font-weight:650}
+ .lead{margin:0 0 24px;letter-spacing:-.25px;color:#627277}
+ .lead b{color:#182224}
+</style>
+<nav>
+ <div class="flex logo"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="9" width="21" height="21" rx="5" fill="#a6b6fc"/><rect x="8" y="2" width="22" height="22" rx="5" fill="#234be8"/><path d="M13 13l4 4 8-9" stroke="white" fill="none" stroke-width="2.5"/></svg>Proofroom</div>
+ <div class="counter"><span>Review queue</span><b id="count"></b></div>
+</nav>
+<main>
+ <div class="lead flex"><span>Editorial &nbsp; / &nbsp; Summer issue &nbsp; / &nbsp; <b>Cover review</b></span><span class="mono">PROOF &nbsp; 018</span></div>
+ <div class="grid">
+  <div class="art">
+   <svg viewBox="0 0 400 490" role="img" aria-label="Field Notes magazine cover showing a sun above blue coastal hills">
+    <rect width="400" height="490" fill="#fff4cd"/>
+    <g font-family="Georgia,serif" fill="#152c48">
+     <text x="17" y="77" font-size="76" font-weight="bold" letter-spacing="-5.5" textLength="361" lengthAdjust="spacingAndGlyphs">Field Notes</text>
+     <path stroke="#152c48" stroke-width="2" d="M22 96H378"/>
+     <text x="23" y="121" font-size="14" style="letter-spacing:2.8px">THE COAST ISSUE</text>
+     <text x="377" y="121" font-size="14" text-anchor="end">NO. 18</text>
+    </g>
+    <circle cx="219" cy="257" r="103" fill="#ff5b34"/>
+    <path d="M0 271h400v219H0z" fill="#8dcaca"/>
+    <path d="M146 279h154l-60 4 42 6-79 5 75 8-111 4 48-8-29-4 40-6z" fill="#fff4cd"/>
+    <path d="M400 230l-53 16-17 28-21 9 10 7-35 7 46 9 70-1z" fill="#255b91"/>
+    <path d="M0 187l40 22 18 29 35 11 27 40 57 18-52 12 81 21-45 21L0 414z" fill="#193681"/>
+    <path d="M0 224l42 34 8 39 54 23-34 35 64 13-71 52 337-18v88H0z" fill="#0b2452"/>
+    <path d="M400 310q-82 23-107 55l-42 10-64 60-87 55h300z" fill="#2853c5"/>
+    <path d="M400 372l-61 28-41 46-30 5-32 39h164z" fill="#142d69"/>
+    <path d="M95 173q16 0 27 14 7-16 29-19M72 198q9 1 15 8 7-10 21-12" fill="none" stroke="#162e50" stroke-width="3.5"/>
+    <text x="22" y="462" font-family="Georgia" font-size="25" fill="#fff4cd" font-style="italic">A summer by the sea</text>
+   </svg>
+  </div>
+  <article>
+   <div class="flex"><span class="mono muted">COVER ART</span><span id="status" role="status"></span></div>
+   <h1>Field Notes</h1>
+   <p>Summer issue &nbsp; / &nbsp; Front cover</p>
+   <div class="row"><span class="muted">Version</span><b id="version">Version 3</b></div>
+   <div class="row"><span class="muted">Reviewer</span><b>Alex Chen</b></div>
+   <button id="action"></button>
+   <div id="note" aria-live="polite"></div>
+  </article>
+ </div>
+</main>
+<script>
+ const key="proofroom.018.v3";
+ const action=document.querySelector("#action");
+ function paint(){
+   const approved=localStorage.getItem(key)==="approved";
+   document.body.classList.toggle("approved",approved);
+   document.querySelector("#count").textContent=approved?"2 pending":"3 pending";
+   document.querySelector("#status").textContent=approved?"Approved":"In review";
+   action.textContent=approved?"✓  Approved":"Approve cover";
+   action.disabled=approved;
+   document.querySelector("#note").textContent=approved?"Version 3 approved by Alex Chen":"One approval needed for this version";
+ }
+ action.onclick=()=>{localStorage.setItem(key,"approved");paint()};
+ paint();
+</script>
+</html>

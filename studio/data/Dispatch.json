@@ -1,0 +1,147 @@
+[
+  {
+    "id": "D1",
+    "sec": 5,
+    "label": "PACKING AND DISPATCH",
+    "caption": "Check what the buyer has actually received.",
+    "en": "The last box is packed. Is the order complete?",
+    "hi": "आख़िरी डिब्बा पैक हो गया। क्या ऑर्डर पूरा हुआ?",
+    "offset": 0,
+    "chSec": 45,
+    "afterTitle": false,
+    "lines": ["All packed.", "All delivered?"],
+    "tag": ["JACKETS", "6,000", "NK-JK-4001", "PACKING   /   DISPATCH"],
+    "lime": true
+  },
+  {
+    "id": "D2",
+    "sec": 5,
+    "label": "04   /   JACKETS",
+    "caption": "6,000 jackets packed. How many delivered?",
+    "en": "All six thousand jackets are packed, but only thirty-five hundred have been delivered.",
+    "hi": "छह हज़ार जैकेट पैक हैं। डिलीवरी सिर्फ़ साढ़े तीन हज़ार की हुई है।",
+    "offset": 5,
+    "chSec": 45,
+    "afterTitle": true,
+    "img": "jackets",
+    "from": [258, 222, 1158],
+    "to": [785, 515, 627],
+    "mark": [
+      [833, 551, 105, 63, 1.32, 2.77],
+      [1015, 549, 121, 72, 2.6]
+    ],
+    "height": [625, 372]
+  },
+  {
+    "id": "D3",
+    "sec": 6,
+    "label": "04   /   ORDER BALANCE",
+    "caption": "Read across the order.",
+    "en": "Cutting, stitching and packing each show six thousand. The delivery column tells a different story.",
+    "hi": "कटिंग, सिलाई और पैकिंग, तीनों में छह हज़ार हैं। डिलीवरी का आँकड़ा अलग है।",
+    "offset": 10,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "jackets-counts",
+    "from": [245, 85, 1189],
+    "to": [765, 95, 670],
+    "mark": [
+      [464, 125, 497, 71, 0.4, 1.94],
+      [1012, 120, 127, 87, 2.2, 4.24],
+      [1204, 123, 111, 73, 4.15]
+    ],
+    "height": [242, 368]
+  },
+  {
+    "id": "D4",
+    "sec": 6,
+    "label": "04   /   ORDER BALANCE",
+    "caption": "2,500 jackets still due.",
+    "en": "Dispatch can see exactly what remains on this order. Two thousand five hundred jackets.",
+    "hi": "डिस्पैच टीम अब साफ़ देख सकती है कि ढाई हज़ार जैकेट भेजनी बाकी हैं।",
+    "offset": 16,
+    "chSec": 45,
+    "afterTitle": false,
+    "chart": {
+      "heading": "Jackets  /  NK-JK-4001",
+      "total": 6000,
+      "rows": [
+        ["Packed", 6000, "pcs"],
+        ["Delivered", 3500, "pcs"],
+        ["Still due", 2500, "pcs"]
+      ]
+    }
+  },
+  {
+    "id": "D5",
+    "sec": 5,
+    "label": "04   /   OVERDUE",
+    "caption": "The delivery date passed five days ago.",
+    "en": "The order is five days late. Dispatch needs to follow up.",
+    "hi": "इस ऑर्डर में पाँच दिन की देरी है। डिस्पैच टीम को जाँच करनी है।",
+    "offset": 22,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "jackets",
+    "from": [260, 217, 1158],
+    "to": [955, 387, 478],
+    "mark": [
+      [646, 303, 95, 50, 0.15, 1.04],
+      [1014, 469, 300, 56, 1.96]
+    ],
+    "height": 587
+  },
+  {
+    "id": "D6",
+    "sec": 6,
+    "label": "04   /   COMPLETED ORDER",
+    "caption": "A second order. All 22,000 delivered.",
+    "en": "Compare that with this T-shirt order. All twenty-two thousand pieces have been delivered.",
+    "hi": "अब टी शर्ट का ये ऑर्डर देखिए। पूरे बाईस हज़ार पीस डिलीवर हो चुके हैं।",
+    "offset": 27,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "shipped",
+    "from": [245, 97, 1185],
+    "to": [802, 419, 627],
+    "mark": [
+      [271, 300, 201, 65, 0.22, 1.24],
+      [1011, 530, 129, 79, 2.3, 4.41],
+      [1205, 529, 101, 69, 4.2]
+    ]
+  },
+  {
+    "id": "D7",
+    "sec": 6,
+    "label": "04   /   COMPLETED ORDER",
+    "caption": "The balance is zero.",
+    "en": "The delivered count matches the order quantity. The balance is zero, and the order is complete.",
+    "hi": "ऑर्डर और डिलीवरी की गिनती बराबर है। कुछ भी बाकी नहीं है। ऑर्डर पूरा हुआ।",
+    "offset": 33,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "shipped",
+    "from": [263, 207, 1155],
+    "to": [261, 224, 623],
+    "mark": [
+      [649, 304, 213, 56, 1.81],
+      [292, 412, 132, 77, 0.18, 1.1]
+    ],
+    "height": [670, 473]
+  },
+  {
+    "id": "D8",
+    "sec": 6,
+    "label": "DEMO FACTORY ERP",
+    "caption": "From the buyer’s order to the last delivery.",
+    "en": "That’s Demo Factory. From the first fabric order to the last piece delivered.",
+    "hi": "ये है डेमो फ़ैक्टरी। कपड़े के पहले ऑर्डर से लेकर आख़िरी पीस की डिलीवरी तक।",
+    "offset": 39,
+    "chSec": 45,
+    "afterTitle": false,
+    "lines": ["22,000 sent.", "Zero due."],
+    "tag": ["DELIVERED", "100%", "HM-TS-5001", "T-SHIRT   /   22,000 PCS"],
+    "final": true,
+    "lime": true
+  }
+]

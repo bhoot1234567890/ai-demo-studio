@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Demo Studio"
+  short_description: "Record product demos with local bilingual narration"
+  default_prompt: "Use $ai-demo-studio to rehearse a product decision, generate local narration, and verify the final video and captions."

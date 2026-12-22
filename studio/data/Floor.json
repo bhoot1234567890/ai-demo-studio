@@ -1,0 +1,114 @@
+[
+  {
+    "sec": 6,
+    "label": "Android   /   Receiving",
+    "caption": "Roll 007 matches the declared weight.",
+    "en": "At receiving, the Android app shows twenty kilos on the scale, exactly as declared.",
+    "hi": "स्टोर में एंड्रॉयड ऐप पर रोल का वज़न देखिए। पूरे बीस किलो, जितना लिखा था।",
+    "native": "weigh",
+    "img": "weigh",
+    "id": "N1",
+    "chSec": 30,
+    "offset": 0
+  },
+  {
+    "sec": 6,
+    "label": "Android   /   Inspection",
+    "caption": "Check the width at three points on the roll.",
+    "en": "Inspectors measure the same roll at three points and log any defects.",
+    "hi": "इंस्पेक्टर उसी रोल की चौड़ाई तीन जगह मापते हैं और खराबी दर्ज करते हैं।",
+    "native": "inspection",
+    "img": "inspection",
+    "id": "N2",
+    "chSec": 30,
+    "offset": 6
+  },
+  {
+    "sec": 6,
+    "label": "Android   /   Line 1",
+    "caption": "Enter 120 pieces for the hour.",
+    "en": "On line one, the supervisor enters a hundred and twenty pieces for the hour.",
+    "hi": "लाइन एक पर सुपरवाइज़र इस घंटे के एक सौ बीस पीस दर्ज करते हैं।",
+    "native": "hourly",
+    "img": "hourly-0",
+    "id": "N3",
+    "chSec": 30,
+    "offset": 12
+  },
+  {
+    "sec": 6,
+    "label": "Web kiosk   /   Order ledger",
+    "caption": "9,000 pieces stitched so far.",
+    "en": "The web kiosk shows how many pieces have been stitched across the order.",
+    "hi": "वेब कियोस्क पर पूरे ऑर्डर की गिनती मिलती है। नौ हज़ार पीस सिल चुके हैं।",
+    "chSec": 30,
+    "offset": 18,
+    "id": "N4",
+    "img": "live-hourly-selected",
+    "from": [
+      456,
+      338,
+      790
+    ],
+    "to": [
+      865,
+      433,
+      356
+    ],
+    "height": [
+      702,
+      703
+    ],
+    "mark": [
+      [
+        947,
+        487,
+        248,
+        42,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "N5",
+    "sec": 6,
+    "label": "Production   /   Office",
+    "caption": "18,000 cut. 9,000 stitched.",
+    "en": "Back in the office, all eighteen thousand are cut. Half have been stitched.",
+    "hi": "ऑफ़िस में गिनती देखिए। अठारह हज़ार कट चुके हैं। आधे सिल गए हैं।",
+    "offset": 24,
+    "chSec": 30,
+    "img": "line-counts",
+    "from": [
+      252,
+      205,
+      1164
+    ],
+    "to": [
+      263,
+      275,
+      724
+    ],
+    "mark": [
+      [
+        281,
+        393,
+        222,
+        93,
+        1.55,
+        3.42
+      ],
+      [
+        731,
+        398,
+        215,
+        78,
+        3.31
+      ]
+    ],
+    "height": [
+      577,
+      663
+    ]
+  }
+]

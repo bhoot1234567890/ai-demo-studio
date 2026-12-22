@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo Factory · Product demos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0c211d;
+      color: #f6f7ef;
+      font:
+        16px/1.3 "Helvetica Neue",
+        Arial,
+        sans-serif;
+    }
+    main {
+      width: min(94vw, 1630px);
+      margin: 0 auto;
+      padding: 29px 0 40px;
+    }
+    header,
+    footer,
+    .row,
+    .lang {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding-bottom: 23px;
+      border-bottom: 1px dashed #547164;
+    }
+    .brand {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .glyph {
+      padding: 5px 11px;
+      border-radius: 11px;
+      background: #cafa72;
+      color: #112c24;
+    }
+    header .lang {
+      margin-left: auto;
+      gap: 4px;
+      background: #1a382e;
+      padding: 4px;
+      border-radius: 30px;
+    }
+    button,
+    select {
+      color: inherit;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
+    select {
+      max-width: 100%;
+      padding: 9px 16px;
+      border: 1px solid #4f7363;
+      border-radius: 25px;
+      background: #132f26;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #cafa72;
+      outline-offset: 3px;
+    }
+    .lang button {
+      padding: 8px 16px;
+      border-radius: 26px;
+    }
+    .lang .on {
+      color: #112c24;
+      background: #cafa72;
+    }
+    .row {
+      justify-content: space-between;
+      margin: 22px 0;
+    }
+    h1 {
+      font-size: clamp(29px, 3.1vw, 53px);
+      line-height: 1.1;
+      letter-spacing: -0.044em;
+      margin: 8px 0;
+    }
+    .group {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+      gap: clamp(22px, 2.3vw, 44px);
+    }
+    video {
+      display: block;
+      border-radius: 14px;
+      aspect-ratio: 16/9;
+      background: #071612;
+      width: 100%;
+      border: 1px solid #305345;
+    }
+    aside {
+      border-top: 1px solid #456655;
+      padding-top: 15px;
+    }
+    #list {
+      overflow-y: auto;
+      max-height: calc(min(39vw, 700px) - 44px);
+      scrollbar-color: #567563 transparent;
+      scrollbar-width: thin;
+    }
+    small,
+    time {
+      font:
+        12px/1.3 Menlo,
+        Consolas,
+        monospace;
+      letter-spacing: 0.065em;
+      color: #b7d1c3;
+    }
+    #list button {
+      display: grid;
+      grid-template-columns: 59px 1fr;
+      align-items: center;
+      padding: 14px 6px;
+      width: 100%;
+      text-align: left;
+      font-weight: 550;
+      letter-spacing: -0.013em;
+      border-bottom: 1px dashed #35544a;
+    }
+    #list button:hover,
+    #list button.on,
+    #list button.on time,
+    a {
+      color: #cafa72;
+    }
+    #list button.on {
+      background: #16372b;
+    }
+    p {
+      color: #c1d8ca;
+      margin: 0.8em 0;
+      font-size: 15px;
+      max-width: 75ch;
+    }
+    footer {
+      justify-content: space-between;
+      margin-top: 17px;
+      font-size: 14px;
+    }
+    a {
+      color: #e2faa8;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    footer nav {
+      display: flex;
+      gap: 25px;
+    }
+    aside small {
+      display: block;
+      margin-left: 6px;
+      margin-bottom: 12px;
+      color: #cafa72;
+    }
+    .quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .quick button {
+      font-size: 15px;
+      padding: 10px 16px;
+      border-radius: 20px;
+      background: #18392e;
+      color: #f6f7ef;
+    }
+    .quick button.on,
+    .quick button.on time {
+      color: #102822;
+      background: #cafa72;
+    }
+    .quick time {
+      margin-left: 6px;
+    }
+    .quick button:hover {
+      outline: 1px solid #cafa72;
+    }
+    #allWords {
+      border-top: 1px dashed #547164;
+      padding: 14px 0 0;
+      margin-top: 18px;
+    }
+    #allWords > summary {
+      color: #cafa72;
+      cursor: pointer;
+    }
+    #words button {
+      font-size: 15px;
+      display: grid;
+      grid-template-columns: 63px 1fr;
+      padding: 10px 3px;
+      align-items: baseline;
+      line-height: 1.5;
+      text-align: left;
+      width: 100%;
+    }
+    #words button:hover {
+      color: #cafa72;
+    }
+    #words {
+      margin-top: 9px;
+      max-height: 310px;
+      overflow: auto;
+    }
+    .group > div,
+    .row > div {
+      min-width: 0;
+    }
+    @media (max-width: 520px) {
+      .quick {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+        margin-top: 16px;
+      }
+      .quick button {
+        font-size: 13px;
+        padding: 8px 5px;
+      }
+      .quick time {
+        font-size: 10px;
+        margin-left: 3px;
+      }
+      .row select {
+        font-size: 14px;
+        width: 100%;
+      }
+      footer {
+        font-size: 13px;
+      }
+      header {
+        padding-bottom: 14px;
+      }
+    }
+    @media (max-width: 920px) {
+      .group {
+        grid-template-columns: 1fr;
+      }
+      #list {
+        max-height: none;
+      }
+      header {
+        gap: 9px;
+      }
+      .brand {
+        font-size: 18px;
+      }
+      .lang button {
+        font-size: 13px;
+        padding: 7px 9px;
+      }
+      main {
+        padding-top: 16px;
+        width: 94vw;
+      }
+      .row {
+        margin: 13px 0 21px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <span class="brand glyph">D</span
+      ><strong class="brand">Demo Factory</strong>
+      <div class="lang">
+        <button data-lang="en" class="on">English</button
+        ><button data-lang="hi">हिन्दी</button>
+      </div>
+    </header>
+    <nav class="quick" aria-label="Featured demos">
+      <button data-film="Sales">Sales demo <time>1:30</time></button>
+      <button data-film="Lifecycle">Full lifecycle <time>3:18</time></button>
+      <button data-film="Copilot">Copilot <time>0:30</time></button>
+      <button data-film="Floor">Android <time>0:30</time></button>
+    </nav>
+    <div class="row">
+      <div>
+        <small>GARMENT PRODUCTION &nbsp; / &nbsp; SAMPLE ORDER</small>
+        <h1 id="title">18,000 tees. Can we cut?</h1>
+      </div>
+      <select id="film" aria-label="Choose a film"></select>
+    </div>
+    <section class="group">
+      <div>
+        <video
+          id="player"
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="Product walkthrough"
+        ></video>
+        <footer>
+          <span id="state"></span>
+          <nav>
+            <a id="download" download>Save video</a
+            ><a id="subs" download>Captions</a>
+          </nav>
+        </footer>
+        <p id="note"></p>
+        <details id="allWords">
+          <summary>Read the narration</summary>
+          <div id="words"></div>
+        </details>
+      </div>
+      <aside>
+        <small>JUMP TO A CHAPTER</small>
+        <nav id="list"></nav>
+      </aside>
+    </section>
+  </main>
+  <script>
+    const materials = /*__ASSETS__*/ {};
+    const catalogue = {
+      Sales: [
+        "18,000 tees. Can we cut?",
+        "01:30",
+        [
+          [0, "The buyer’s order"],
+          [6, "ERP and merchandising"],
+          [18, "Ask Copilot"],
+          [30, "Review the evidence"],
+          [36, "Planning and fabric"],
+          [48, "Android receiving"],
+          [54, "Roll inspection"],
+          [60, "Cutting plan"],
+          [66, "Hourly output"],
+          [72, "Production totals"],
+          [78, "Dispatch"],
+          [84, "Your order"],
+        ],
+      ],
+      Lifecycle: [
+        "The life of a T-shirt",
+        "03:18",
+        [
+          [0, "Buyer purchase order"],
+          [13, "ERP API"],
+          [21, "Merchandising and bulk"],
+          [35, "Planning and line allocation"],
+          [48, "Fabric order"],
+          [55, "Receiving"],
+          [62, "Weigh and inspect on Android"],
+          [76, "Pre-cutting checks"],
+          [83, "Copilot and evidence"],
+          [101, "Cutting plan"],
+          [108, "Cutting and print"],
+          [122, "Rack handoff"],
+          [143, "Line output on Android"],
+          [150, "Office and kiosk totals"],
+          [164, "Quality and finishing"],
+          [178, "Final inspection"],
+          [185, "Dispatch"],
+        ],
+      ],
+      Copilot: [
+        "Copilot finds a missing handover",
+        "00:30",
+        [
+          [0, "Factory records"],
+          [6, "Ask a private question"],
+          [12, "Spot the missing entry"],
+          [18, "Check the evidence"],
+          [24, "Follow up with the owner"],
+        ],
+      ],
+      Floor: [
+        "Android on the factory floor",
+        "00:30",
+        [
+          [0, "Receive a roll"],
+          [6, "Inspect the fabric"],
+          [12, "Enter hourly output"],
+          [18, "Check the web kiosk"],
+          [24, "Review office totals"],
+        ],
+      ],
+      Overview: [
+        "Factory highlights",
+        "01:30",
+        [
+          [0, "Fabric receipts"],
+          [23, "Approvals and risk"],
+          [46, "Sewing handoff"],
+          [67, "Delivery balance"],
+        ],
+      ],
+      Factory: [
+        "Four decisions in the factory",
+        "03:00",
+        [
+          [0, "Fabric receipts"],
+          [45, "Approvals"],
+          [90, "Shop floor"],
+          [135, "Dispatch"],
+        ],
+      ],
+      Fabric: [
+        "Has the fabric arrived?",
+        "00:45",
+        [
+          [0, "The order"],
+          [11, "Milestones"],
+          [16, "Goods received notes"],
+          [28, "The missing unit"],
+        ],
+      ],
+      Approvals: [
+        "Who signed off?",
+        "00:45",
+        [
+          [0, "Order risk"],
+          [10, "Checklist"],
+          [22, "Fit check override"],
+          [33, "Production totals"],
+        ],
+      ],
+      ShopFloor: [
+        "A batch for Line 1",
+        "00:45",
+        [
+          [0, "Line plan"],
+          [8, "Ready for loading"],
+          [16, "Rack entry"],
+          [26, "Shift wallboard"],
+        ],
+      ],
+      Dispatch: [
+        "Packed or delivered?",
+        "00:45",
+        [
+          [0, "The jackets"],
+          [10, "Order balance"],
+          [22, "Delivery date"],
+          [27, "Completed order"],
+        ],
+      ],
+      Rack: [
+        "Where are the next 120 pieces?",
+        "00:28",
+        [
+          [0, "Line 1"],
+          [6, "Select the order"],
+          [9.5, "Enter quantity and rack"],
+          [14, "Review the entry"],
+          [18, "Check the order"],
+        ],
+      ],
+    };
+    const el = (id) => document.getElementById(id),
+      player = el("player"),
+      film = el("film"),
+      list = el("list");
+    let lang = "en",
+      active = -1,
+      serial = 0;
+    for (const [id, [title, time]] of Object.entries(catalogue))
+      film.add(new Option(title + "   ·   " + time, id));
+    const format = (t) =>
+      Math.floor(t / 60)
+        .toString()
+        .padStart(2, "0") +
+      ":" +
+      String(Math.floor(t % 60)).padStart(2, "0");
+    function current() {
+      let index = 0;
+      const chapters = catalogue[film.value][2];
+      chapters.forEach(([time], i) => {
+        if (player.currentTime + 0.03 >= time) index = i;
+      });
+      if (index === active) return;
+      active = index;
+      [...list.children].forEach((node, i) => {
+        node.classList.toggle("on", index === i);
+        node.setAttribute("aria-current", index === i ? "true" : "false");
+      });
+      const b = list.children[index];
+      if (b && list.scrollHeight > list.clientHeight)
+        list.scrollTop = Math.max(
+          0,
+          b.offsetTop - list.children[0].offsetTop - 95,
+        );
+    }
+    function show(same) {
+      const t = same ? player.currentTime : 0,
+        play = same && !player.paused;
+      const id = film.value,
+        [name, time, chapters] = catalogue[id];
+      active = -1;
+      const seq = ++serial;
+      el("title").textContent = name;
+      el("note").textContent =
+        {
+          Sales:
+            "A sample order for 18,000 T-shirts puts Line 1 at risk. Watch the team identify a missing handover and follow the work from the receiving scale to the sewing line.",
+          Lifecycle:
+            "Follow order AD-TS-2001-010 across the office, Android tablets and web kiosks. This sample is halfway through sewing. Graphics illustrate the ERP handoff and the remaining steps through dispatch.",
+          Copilot:
+            "A recorded meeting still leaves one question open. This private Factory check reads order evidence without calling an AI model. The team decides when to release the cut.",
+          Floor:
+            "Three native Android screens show a sample roll and an hourly entry. Compare the order total on the web kiosk with the count in the office. The tablet views use demonstration data.",
+        }[id] ||
+        "Explore a factory decision using sample orders in the web workspace.";
+      document.querySelectorAll("[data-film]").forEach((b) => {
+        b.classList.toggle("on", b.dataset.film === id);
+        b.setAttribute("aria-pressed", String(b.dataset.film === id));
+      });
+      document.title = "Demo Factory · " + name;
+      el("state").textContent =
+        time +
+        "   ·   1080p   ·   " +
+        (lang === "en" ? "English" : "Hindi") +
+        " narration";
+      document.querySelectorAll("[data-lang]").forEach((b) => {
+        b.classList.toggle("on", b.dataset.lang === lang);
+        b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+      });
+      const path = id + "." + lang;
+      const assets = materials[path];
+      const words = el("words");
+      words.lang = lang;
+      words.replaceChildren();
+      el("allWords").hidden = !assets;
+      el("allWords").firstElementChild.textContent =
+        lang === "hi" ? "विवरण पढ़ें" : "Read the narration";
+      for (const [start, phrase] of assets?.transcript ?? []) {
+        const b = document.createElement("button"),
+          stamp = document.createElement("time");
+        stamp.textContent = format(start);
+        b.append(stamp, document.createTextNode(phrase));
+        b.onclick = () => {
+          player.currentTime = start;
+          player.play().catch(() => {});
+          current();
+        };
+        words.appendChild(b);
+      }
+      if (assets) player.poster = materials[id];
+      el("download").href = path + ".mp4";
+      el("subs").href = path + ".srt";
+      list.replaceChildren();
+      for (const [start, heading] of chapters) {
+        const b = document.createElement("button"),
+          time = document.createElement("time");
+        time.textContent = format(start);
+        b.append(time, document.createTextNode(heading));
+        b.onclick = () => {
+          player.currentTime = start;
+          player.play().catch(() => {});
+          current();
+        };
+        list.appendChild(b);
+      }
+      player.onloadedmetadata = () => {
+        if (serial !== seq) return;
+        player.currentTime = t;
+        if (play) player.play().catch(() => {});
+        current();
+      };
+      player.replaceChildren();
+      player.src = path + ".mp4";
+      if (assets) {
+        const subtitles = document.createElement("track");
+        subtitles.kind = "captions";
+        subtitles.label = lang === "hi" ? "हिन्दी" : "English";
+        subtitles.srclang = lang;
+        subtitles.src =
+          "data:text/vtt;charset=utf-8," + encodeURIComponent(assets.vtt);
+        player.append(subtitles);
+      }
+      current();
+    }
+    document.querySelectorAll("[data-lang]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (lang !== b.dataset.lang) {
+            lang = b.dataset.lang;
+            show(true);
+          }
+        }),
+    );
+    document.querySelectorAll("[data-film]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (film.value !== b.dataset.film) {
+            film.value = b.dataset.film;
+            show(false);
+          }
+        }),
+    );
+    film.onchange = () => show(false);
+    const requested = new URLSearchParams(location.hash.slice(1));
+    if (Object.hasOwn(catalogue, requested.get("film")))
+      film.value = requested.get("film");
+    if (requested.get("lang") === "hi") lang = "hi";
+    player.ontimeupdate = current;
+    player.onerror = () => {
+      el("state").textContent = "Keep Watch.html beside the MP4 and SRT files.";
+    };
+    show(false);
+  </script>
+</html>

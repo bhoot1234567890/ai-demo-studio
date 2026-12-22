@@ -1,0 +1,859 @@
+[
+  {
+    "id": "L1",
+    "sec": 6,
+    "label": "THE LIFE OF A T-SHIRT",
+    "caption": "A journey through the factory.",
+    "en": "How does a buyer’s order for eighteen thousand T-shirts make it through a factory?",
+    "hi": "खरीदार ने अठारह हज़ार टी शर्ट का ऑर्डर दिया है। फ़ैक्टरी इसे कैसे पूरा करती है?",
+    "offset": 0,
+    "chSec": 198,
+    "lines": [
+      "One order.",
+      "18,000 tees."
+    ],
+    "tag": [
+      "BUYER ORDER",
+      "18k",
+      "AD-TS-2001",
+      "T-SHIRT    /    18,000 PCS"
+    ]
+  },
+  {
+    "id": "L2",
+    "sec": 7,
+    "label": "Buyer purchase order",
+    "caption": "One style, one quantity, one due date.",
+    "en": "Follow this T-shirt through Demo Factory. The buyer sets the style, the quantity and the delivery date.",
+    "hi": "डेमो फ़ैक्टरी में इस टी शर्ट का सफ़र देखिए। खरीदार स्टाइल, मात्रा और डिलीवरी की तारीख तय करता है।",
+    "offset": 6,
+    "chSec": 198,
+    "img": "style",
+    "from": [
+      263,
+      267,
+      561
+    ],
+    "to": [
+      274,
+      285,
+      556
+    ],
+    "afterTitle": true,
+    "detail": "order"
+  },
+  {
+    "id": "L3",
+    "sec": 8,
+    "label": "ERP API",
+    "caption": "The commercial order enters PIS.",
+    "en": "The confirmed order comes from the commercial ERP. Its API brings the details into PIS.",
+    "hi": "कन्फ़र्म ऑर्डर पहले फ़ैक्टरी के ई आर पी में दर्ज होता है। ए पी आई से वही जानकारी पी आई एस में आती है।",
+    "offset": 13,
+    "chSec": 198,
+    "flow": [
+      [
+        "Buyer order",
+        "Style, quantity and date"
+      ],
+      [
+        "Factory ERP",
+        "Commercial record"
+      ],
+      [
+        "PIS",
+        "Production order"
+      ]
+    ],
+    "kicker": "ORDER DATA     /     INBOUND",
+    "note": "ERP API      →      Orders, fabric purchase orders and receipts",
+    "enSpeak": "The confirmed order comes from the commercial E R P. Its API brings the details into P I S."
+  },
+  {
+    "id": "L4",
+    "sec": 7,
+    "label": "Merchandising",
+    "caption": "Track sample approvals and assign follow-ups.",
+    "en": "Merchandising checks the purchase order, follows up on sample approvals, and keeps track of what’s missing.",
+    "hi": "मर्चेंडाइज़िंग टीम ऑर्डर जाँचती है, सैंपल की मंज़ूरी लेती है और बाकी काम पर नज़र रखती है।",
+    "offset": 21,
+    "chSec": 198,
+    "img": "live-merch-final",
+    "from": [
+      238,
+      75,
+      1181
+    ],
+    "to": [
+      256,
+      360,
+      864
+    ],
+    "height": [
+      650,
+      631
+    ],
+    "mark": [
+      [
+        268,
+        102,
+        229,
+        62,
+        0.1,
+        1.56
+      ],
+      [
+        272,
+        491,
+        236,
+        153,
+        2.15,
+        3.69
+      ],
+      [
+        661,
+        533,
+        265,
+        72,
+        3.43
+      ]
+    ]
+  },
+  {
+    "id": "L5",
+    "sec": 7,
+    "label": "Bulk order",
+    "caption": "Prepare the kit for bulk production.",
+    "en": "For the bulk order, the team prepares the approved sample, trims and specifications for the pre-production meeting.",
+    "hi": "बल्क ऑर्डर के लिए टीम मंज़ूर सैंपल, ट्रिम और ज़रूरी ब्योरा लेकर प्री प्रोडक्शन मीटिंग की तैयारी करती है।",
+    "offset": 28,
+    "chSec": 198,
+    "img": "live-merch-final",
+    "from": [
+      244,
+      148,
+      1185
+    ],
+    "to": [
+      263,
+      181,
+      648
+    ],
+    "height": [
+      560,
+      497
+    ],
+    "mark": [
+      [
+        580,
+        244,
+        121,
+        46,
+        1.17,
+        3.45
+      ],
+      [
+        703,
+        245,
+        117,
+        45,
+        3.14
+      ]
+    ]
+  },
+  {
+    "id": "L6",
+    "sec": 7,
+    "label": "Planning",
+    "caption": "Two teams start work in parallel.",
+    "en": "Now two teams get to work. Planning reserves sewing capacity, while sourcing orders the fabric.",
+    "hi": "अब दो काम साथ चलते हैं। प्लानिंग टीम सिलाई लाइन तय करती है और सोर्सिंग टीम कपड़ा मँगाती है।",
+    "offset": 35,
+    "chSec": 198,
+    "flow": [
+      [
+        "Line plan",
+        "Reserve sewing time"
+      ],
+      [
+        "Fabric plan",
+        "Book and inspect rolls"
+      ],
+      [
+        "Cutting release",
+        "Confirm both plans"
+      ]
+    ],
+    "kicker": "CAPACITY   +   MATERIALS",
+    "note": "Line planning and fabric procurement run in parallel.",
+    "parallel": true
+  },
+  {
+    "id": "L7",
+    "sec": 6,
+    "label": "Line allocation",
+    "caption": "Line 1 needs the pieces on time.",
+    "en": "On the planning board, this style has a slot on line one. Cutting has to feed that line.",
+    "hi": "प्लान में इस स्टाइल के लिए लाइन एक तय है। कटिंग टीम को समय पर पीस देने हैं।",
+    "offset": 42,
+    "chSec": 198,
+    "img": "timeline",
+    "from": [
+      254,
+      315,
+      1168
+    ],
+    "to": [
+      259,
+      351,
+      423
+    ],
+    "mark": [
+      [
+        395,
+        426,
+        257,
+        47,
+        2.52
+      ]
+    ]
+  },
+  {
+    "id": "L8",
+    "sec": 7,
+    "label": "Fabric purchase order",
+    "caption": "Book fabric by style and shade.",
+    "en": "The fabric team works out how much to book for each shade, which mill will supply it, and when.",
+    "hi": "फ़ैब्रिक टीम तय करती है कि हर रंग का कितना कपड़ा चाहिए और कौन सी मिल कब देगी।",
+    "offset": 48,
+    "chSec": 198,
+    "img": "live-booking-selected",
+    "from": [
+      262,
+      77,
+      684
+    ],
+    "to": [
+      276,
+      270,
+      721
+    ],
+    "detail": "booking"
+  },
+  {
+    "id": "L9",
+    "sec": 7,
+    "label": "Floor app · Receiving",
+    "caption": "Match the delivery to the order.",
+    "en": "When the truck arrives, stores finds the style in the floor app and checks the rolls against the packing list.",
+    "hi": "ट्रक आने पर स्टोर टीम फ़्लोर ऐप में स्टाइल ढूँढती है और पैकिंग लिस्ट से रोल मिलाती है।",
+    "offset": 55,
+    "chSec": 198,
+    "img": "live-receive-selected",
+    "from": [
+      246,
+      63,
+      1186
+    ],
+    "to": [
+      270,
+      398,
+      899
+    ],
+    "height": [
+      702,
+      585
+    ],
+    "mark": [
+      [
+        276,
+        103,
+        466,
+        71,
+        0.26,
+        1.32
+      ],
+      [
+        303,
+        527,
+        211,
+        56,
+        1.65,
+        3.75
+      ],
+      [
+        304,
+        601,
+        277,
+        71,
+        3.4
+      ]
+    ]
+  },
+  {
+    "sec": 7,
+    "label": "Android   /   Receiving",
+    "caption": "Roll 007 matches the declared weight.",
+    "en": "At receiving, the Android app shows twenty kilos on the scale, exactly as declared.",
+    "hi": "स्टोर में एंड्रॉयड ऐप पर रोल का वज़न देखिए। पूरे बीस किलो, जितना लिखा था।",
+    "native": "weigh",
+    "img": "weigh",
+    "id": "L10",
+    "chSec": 198,
+    "offset": 62
+  },
+  {
+    "sec": 7,
+    "label": "Android   /   Inspection",
+    "caption": "Check the width at three points on the roll.",
+    "en": "Inspectors measure the same roll at three points and log any defects.",
+    "hi": "इंस्पेक्टर उसी रोल की चौड़ाई तीन जगह मापते हैं और खराबी दर्ज करते हैं।",
+    "native": "inspection",
+    "img": "inspection",
+    "id": "L11",
+    "chSec": 198,
+    "offset": 69
+  },
+  {
+    "id": "L12",
+    "sec": 7,
+    "label": "Pre-cutting checks",
+    "caption": "Check the evidence before releasing a cut.",
+    "en": "Before cutting, the team checks the fabric release, the required approvals, and the pre-production meeting record.",
+    "hi": "कटिंग से पहले टीम कपड़े की रिलीज़, ज़रूरी मंज़ूरियाँ और प्री प्रोडक्शन मीटिंग का रिकॉर्ड जाँचती है।",
+    "offset": 76,
+    "chSec": 198,
+    "img": "line-SOP",
+    "from": [
+      256,
+      82,
+      1168
+    ],
+    "to": [
+      270,
+      241,
+      926
+    ],
+    "height": [
+      700,
+      709
+    ],
+    "mark": [
+      [
+        275,
+        183,
+        587,
+        57,
+        0.18,
+        1.27
+      ],
+      [
+        304,
+        365,
+        325,
+        61,
+        2.1,
+        3.84
+      ],
+      [
+        678,
+        360,
+        325,
+        72,
+        3.7
+      ]
+    ]
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Private check",
+    "caption": "What still blocks cutting?",
+    "en": "The meeting is over. In Copilot, ask what still stands in the way of cutting.",
+    "hi": "मीटिंग हो चुकी है। कोपायलट में पूछिए, अब कटिंग में क्या रुकावट है?",
+    "img": "question",
+    "from": [
+      347,
+      87,
+      748
+    ],
+    "to": [
+      375,
+      180,
+      693
+    ],
+    "mark": [
+      [
+        397,
+        281,
+        645,
+        69,
+        1.3,
+        4.11
+      ],
+      [
+        399,
+        399,
+        212,
+        50,
+        4.08
+      ]
+    ],
+    "id": "L29",
+    "chSec": 198,
+    "offset": 83
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Release review",
+    "caption": "The meeting is on record. The handover isn’t.",
+    "en": "There it is. Merchandising still needs to record the file handover.",
+    "hi": "जवाब देखिए। मर्चेंडाइज़िंग टीम को फ़ाइल सौंपने की तारीख अभी दर्ज करनी है।",
+    "img": "answer",
+    "from": [
+      548,
+      132,
+      867
+    ],
+    "to": [
+      573,
+      232,
+      818
+    ],
+    "mark": [
+      [
+        594,
+        345,
+        504,
+        30,
+        1.7
+      ]
+    ],
+    "id": "L30",
+    "chSec": 198,
+    "offset": 89
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Evidence",
+    "caption": "The check names the gap and the team responsible.",
+    "en": "See the missing entry and its owner. This private check runs without an AI model.",
+    "hi": "यहाँ कमी और ज़िम्मेदार टीम दोनों दिखती हैं। इस जाँच के लिए ए आई मॉडल नहीं चाहिए।",
+    "img": "answer",
+    "from": [
+      565,
+      451,
+      835
+    ],
+    "to": [
+      803,
+      486,
+      591
+    ],
+    "mark": [
+      [
+        953,
+        558,
+        145,
+        71,
+        1.45,
+        3.54
+      ],
+      [
+        1225,
+        559,
+        115,
+        46,
+        3.36
+      ]
+    ],
+    "id": "L31",
+    "chSec": 198,
+    "offset": 95
+  },
+  {
+    "id": "L13",
+    "sec": 7,
+    "label": "Cutting plan",
+    "caption": "Plan each cut around the sewing schedule.",
+    "en": "Once the team clears the checks, the planner works back from the sewing schedule to plan each cut.",
+    "hi": "जाँच पूरी होने के बाद प्लानर सिलाई की तारीख से पीछे गिनकर हर दिन की कटिंग तय करता है।",
+    "offset": 101,
+    "chSec": 198,
+    "img": "cutplan",
+    "from": [
+      259,
+      305,
+      1004
+    ],
+    "to": [
+      264,
+      314,
+      988
+    ],
+    "detail": "cut"
+  },
+  {
+    "id": "L14",
+    "sec": 7,
+    "label": "Cutting room",
+    "caption": "Spread, cut and number the pieces.",
+    "en": "The cutting room spreads the fabric in layers, cuts the panels, then numbers and bundles matching pieces.",
+    "hi": "कटिंग रूम में कपड़े की परतें बिछती हैं। पैनल कटते हैं और एक जैसे पीस नंबर लगाकर बंडल में रखे जाते हैं।",
+    "offset": 108,
+    "chSec": 198,
+    "icon": "cut",
+    "title": "From rolls to panels.",
+    "kicker": "CUTTING ROOM   /   BUNDLES",
+    "bullets": [
+      "Spread the fabric in layers",
+      "Cut the garment panels",
+      "Number and bundle the pieces"
+    ]
+  },
+  {
+    "id": "L15",
+    "sec": 7,
+    "label": "Printing and embroidery",
+    "caption": "Only when the style calls for it.",
+    "en": "If the design needs printing or embroidery, those panels take a detour. They rejoin the bundle before sewing.",
+    "hi": "अगर डिज़ाइन में प्रिंट या कढ़ाई चाहिए तो पैनल पहले वहाँ जाते हैं। सिलाई से पहले वे बंडल में लौटते हैं।",
+    "offset": 115,
+    "chSec": 198,
+    "icon": "print",
+    "title": "An optional route.",
+    "kicker": "VALUE ADDITION   /   IF REQUIRED",
+    "bullets": [
+      "Send the selected panels",
+      "Print or embroider the design",
+      "Return them to the bundle"
+    ]
+  },
+  {
+    "id": "L16",
+    "sec": 5,
+    "label": "CLOSE-UP    /    LINE 1",
+    "caption": "A batch moves from cutting to sewing.",
+    "en": "Now follow a single batch. Line one needs a hundred and twenty pieces.",
+    "hi": "अब एक बंडल पर ध्यान दें। लाइन एक को एक सौ बीस पीस चाहिए।",
+    "offset": 122,
+    "chSec": 198,
+    "tag": [
+      "SEWING LINE",
+      "01",
+      "AD-TS-2001",
+      "RACK HANDOFF   /   120 PCS"
+    ],
+    "lines": [
+      "Where are the",
+      "next 120?"
+    ],
+    "lime": true
+  },
+  {
+    "id": "L17",
+    "sec": 3.5,
+    "label": "Ready for loading",
+    "caption": "Select the order and line.",
+    "en": "Select the order and the sewing line.",
+    "hi": "ऑर्डर और सिलाई लाइन चुनिए।",
+    "offset": 127,
+    "chSec": 198,
+    "rack": 6,
+    "afterTitle": true
+  },
+  {
+    "id": "L18",
+    "sec": 4.5,
+    "label": "Ready for loading",
+    "caption": "Record 120 pieces on rack R-07.",
+    "en": "Enter a hundred and twenty pieces, on rack R zero seven.",
+    "hi": "एक सौ बीस पीस और रैक आर ज़ीरो सात दर्ज कीजिए।",
+    "offset": 130.5,
+    "chSec": 198,
+    "rack": 9.5
+  },
+  {
+    "id": "L19",
+    "sec": 4,
+    "label": "Rack handoff",
+    "caption": "One batch, ready for Line 1.",
+    "en": "Save it. The rack now appears beside the order.",
+    "hi": "सेव करते ही ऑर्डर के साथ रैक भी दिखता है।",
+    "offset": 135,
+    "chSec": 198,
+    "rack": 14
+  },
+  {
+    "id": "L20",
+    "sec": 4,
+    "label": "Rack handoff",
+    "caption": "The sewing team knows where to look.",
+    "en": "The team can see exactly what to collect.",
+    "hi": "अब टीम को पता है कि कहाँ से कितने पीस लेने हैं।",
+    "offset": 139,
+    "chSec": 198,
+    "rack": 20
+  },
+  {
+    "sec": 7,
+    "label": "Android   /   Line 1",
+    "caption": "Enter 120 pieces for the hour.",
+    "en": "On line one, the supervisor enters a hundred and twenty pieces for the hour.",
+    "hi": "लाइन एक पर सुपरवाइज़र इस घंटे के एक सौ बीस पीस दर्ज करते हैं।",
+    "native": "hourly",
+    "img": "hourly-0",
+    "id": "L21",
+    "chSec": 198,
+    "offset": 143
+  },
+  {
+    "sec": 7,
+    "label": "Web kiosk · Order ledger",
+    "caption": "The order total on the web kiosk.",
+    "en": "Now look at the order on the web kiosk. Nine thousand pieces have been stitched so far.",
+    "hi": "वेब कियोस्क पर इसी ऑर्डर का हिसाब देखिए। अब तक नौ हज़ार पीस सिल चुके हैं।",
+    "chSec": 198,
+    "offset": 150,
+    "id": "L22",
+    "img": "live-hourly-selected",
+    "from": [
+      456,
+      338,
+      790
+    ],
+    "to": [
+      865,
+      433,
+      356
+    ],
+    "height": [
+      702,
+      703
+    ],
+    "mark": [
+      [
+        947,
+        487,
+        248,
+        42,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "L23",
+    "sec": 7,
+    "label": "Production totals",
+    "caption": "18,000 cut. 9,000 stitched.",
+    "en": "The same count appears in the office. All eighteen thousand pieces are cut, and half have been stitched.",
+    "hi": "ऑफ़िस में भी वही गिनती दिखती है। अठारह हज़ार पीस कट चुके हैं और आधे सिल गए हैं।",
+    "offset": 157,
+    "chSec": 198,
+    "img": "line-counts",
+    "from": [
+      252,
+      205,
+      1164
+    ],
+    "to": [
+      263,
+      275,
+      724
+    ],
+    "mark": [
+      [
+        281,
+        393,
+        222,
+        93,
+        1.55,
+        3.42
+      ],
+      [
+        731,
+        398,
+        215,
+        78,
+        3.31
+      ]
+    ],
+    "height": [
+      577,
+      663
+    ]
+  },
+  {
+    "id": "L24",
+    "sec": 7,
+    "label": "Quality control",
+    "caption": "Catch defects before packing.",
+    "en": "Inspectors check garments during sewing and at the end of the line. Failed pieces go back for repair and reinspection.",
+    "hi": "सिलाई के दौरान और लाइन के अंत में जाँच होती है। खराब पीस सुधार के बाद दोबारा जाँचे जाते हैं।",
+    "offset": 164,
+    "chSec": 198,
+    "flow": [
+      [
+        "Inline check",
+        "Inspect while sewing"
+      ],
+      [
+        "End of line",
+        "Check the garment"
+      ],
+      [
+        "Rework",
+        "Repair and recheck"
+      ]
+    ],
+    "kicker": "QUALITY     /     IF A DEFECT IS FOUND",
+    "note": "Only pieces that pass move on to finishing."
+  },
+  {
+    "id": "L25",
+    "sec": 7,
+    "label": "Floor app · Finishing",
+    "caption": "Press, check, fold and pack.",
+    "en": "At finishing, teams trim loose threads, press each shirt and check it once more before folding and packing.",
+    "hi": "फ़िनिशिंग में धागे काटे जाते हैं। प्रेस और आख़िरी जाँच के बाद टी शर्ट तह करके पैक होती है।",
+    "offset": 171,
+    "chSec": 198,
+    "img": "finishing",
+    "from": [
+      418,
+      76,
+      863
+    ],
+    "to": [
+      498,
+      396,
+      696
+    ],
+    "height": [
+      679,
+      629
+    ],
+    "mark": [
+      [
+        536,
+        441,
+        155,
+        62,
+        1.3,
+        2.77
+      ],
+      [
+        840,
+        444,
+        154,
+        61,
+        2.56,
+        3.8
+      ],
+      [
+        692,
+        505,
+        149,
+        66,
+        3.86,
+        5.06
+      ],
+      [
+        533,
+        570,
+        308,
+        64,
+        4.98
+      ]
+    ]
+  },
+  {
+    "id": "L26",
+    "sec": 7,
+    "label": "Final inspection",
+    "caption": "Is the shipment ready to leave?",
+    "en": "The final inspection checks a sample from the packed lot. The team records the result against the order.",
+    "hi": "पैक माल में से सैंपल लेकर आख़िरी जाँच होती है। नतीजा इसी ऑर्डर में दर्ज होता है।",
+    "offset": 178,
+    "chSec": 198,
+    "img": "final",
+    "from": [
+      250,
+      71,
+      1171
+    ],
+    "to": [
+      256,
+      165,
+      1163
+    ],
+    "height": [
+      514,
+      351
+    ],
+    "mark": [
+      [
+        272,
+        90,
+        206,
+        60,
+        0.24,
+        1.31
+      ],
+      [
+        274,
+        300,
+        292,
+        88,
+        1.82,
+        3.46
+      ],
+      [
+        561,
+        302,
+        846,
+        87,
+        3.45
+      ]
+    ]
+  },
+  {
+    "id": "L27",
+    "sec": 7,
+    "label": "Dispatch",
+    "caption": "Packed and delivered are separate counts.",
+    "en": "Dispatch records what leaves on each delivery challan. The remaining balance tells the team what’s still due.",
+    "hi": "डिस्पैच टीम हर डिलीवरी चालान में भेजे हुए पीस दर्ज करती है। बैलेंस से पता चलता है कि कितने भेजने बाकी हैं।",
+    "offset": 185,
+    "chSec": 198,
+    "icon": "carton",
+    "title": "What’s still due?",
+    "kicker": "DELIVERY CHALLAN    /    EACH SHIPMENT",
+    "bullets": [
+      "Record the shipment",
+      "Check delivered quantity",
+      "Review the remaining balance"
+    ]
+  },
+  {
+    "id": "L28",
+    "sec": 6,
+    "label": "THE LIFE OF A T-SHIRT",
+    "caption": "Bring one order to a live walkthrough.",
+    "en": "Now bring one of your orders. We’ll walk it through your factory, together.",
+    "hi": "अब अपना एक ऑर्डर लाइए। हम आपके साथ आपकी फ़ैक्टरी का पूरा सफ़र देखेंगे।",
+    "offset": 192,
+    "chSec": 198,
+    "tag": [
+      "ORDER SIZE",
+      "18k",
+      "AD-TS-2001",
+      "BUYER ORDER   /   DISPATCH"
+    ],
+    "lines": [
+      "Your order.",
+      "Your factory."
+    ],
+    "lime": true,
+    "final": true
+  }
+]

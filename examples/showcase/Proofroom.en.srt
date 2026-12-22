@@ -1,0 +1,19 @@
+1
+00:00:00,330 --> 00:00:03,663
+Three proofs are waiting.
+Is this cover ready for print?
+
+2
+00:00:05,330 --> 00:00:08,568
+Check the version and the reviewer,
+then approve the cover.
+
+3
+00:00:10,330 --> 00:00:13,529
+The cover is approved.
+Two proofs are left in the queue.
+
+4
+00:00:15,330 --> 00:00:19,149
+Even after a reload, the page
+shows who approved version three.

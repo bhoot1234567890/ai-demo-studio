@@ -1,0 +1,144 @@
+[
+  {
+    "id": "A1",
+    "sec": 5,
+    "label": "FROM ORDER TO DISPATCH",
+    "caption": "Demo Factory ERP",
+    "en": "Fifteen thousand polo shirts. Has the fabric arrived?",
+    "hi": "पंद्रह हज़ार पोलो शर्ट। क्या इनका कपड़ा आ गया है?",
+    "offset": 0,
+    "chSec": 45,
+    "afterTitle": false,
+    "lines": ["15,000 polos.", "Fabric ready?"],
+    "tag": ["BUYER ORDER", "15k", "AD-PL-1001", "POLO SHIRT   /   15,000 PCS"]
+  },
+  {
+    "id": "A2",
+    "sec": 6,
+    "label": "01   /   BUYER ORDER",
+    "caption": "Start with the buyer’s order.",
+    "en": "Open the order in Demo Factory. The style, quantity and due date are all here.",
+    "hi": "डेमो फ़ैक्टरी में ऑर्डर खोलिए। स्टाइल, मात्रा और तय तारीख यहीं मिलेंगी।",
+    "offset": 5,
+    "chSec": 45,
+    "afterTitle": true,
+    "img": "polo",
+    "from": [248, 70, 1179],
+    "to": [260, 166, 1162],
+    "mark": [
+      [281, 252, 157, 59, 0.67, 2.4],
+      [294, 377, 150, 77, 1.62, 4.1],
+      [1220, 225, 58, 115, 3.84]
+    ],
+    "height": 680
+  },
+  {
+    "id": "A3",
+    "sec": 5,
+    "label": "01   /   MILESTONES",
+    "caption": "Work back from the delivery date.",
+    "en": "The team can plan fabric orders and sample approvals against that date.",
+    "hi": "इसी तारीख से कपड़ा मँगाने और सैंपल पास कराने की योजना बनती है।",
+    "offset": 11,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "polo-Track",
+    "from": [249, 96, 1166],
+    "to": [260, 312, 705],
+    "mark": [
+      [331, 393, 391, 36, 1.56, 3.13],
+      [331, 532, 441, 42, 2.94]
+    ]
+  },
+  {
+    "id": "A4",
+    "sec": 6,
+    "label": "01   /   FABRIC RECEIPTS",
+    "caption": "Open the goods received notes.",
+    "en": "To check deliveries, open the goods received notes for this style.",
+    "hi": "कपड़ा कितना आया है, ये देखने के लिए जी आर एन खोलिए।",
+    "offset": 16,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "pique-order",
+    "from": [243, 52, 1186],
+    "to": [248, 211, 749],
+    "mark": [
+      [605, 274, 94, 57, 1.55, 3.35],
+      [323, 363, 313, 31, 3.05]
+    ]
+  },
+  {
+    "id": "A5",
+    "sec": 6,
+    "label": "01   /   FABRIC RECEIPTS",
+    "caption": "6,000 metres ordered. No receipt recorded.",
+    "en": "Six thousand metres ordered. With no receipt on file, the next call is to the mill.",
+    "hi": "छह हज़ार मीटर का ऑर्डर है। रसीद दर्ज नहीं है, इसलिए मिल से पूछिए।",
+    "offset": 22,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "pique2",
+    "from": [250, 666, 1174],
+    "to": [265, 671, 714],
+    "mark": [
+      [277, 738, 477, 65, 1.35, 4.2],
+      [305, 837, 372, 39, 4.08]
+    ],
+    "height": [338, 543]
+  },
+  {
+    "id": "A6",
+    "sec": 5,
+    "label": "01   /   A SECOND ORDER",
+    "caption": "A receipt can still leave a question.",
+    "en": "On a different order, the store has logged forty-one rolls.",
+    "hi": "दूसरे ऑर्डर में स्टोर ने इकतालीस रोल दर्ज किए हैं।",
+    "offset": 28,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "melange0",
+    "from": [253, 37, 1156],
+    "to": [821, 379, 593],
+    "mark": [
+      [262, 57, 341, 48, 0.12, 1.13],
+      [1008, 480, 154, 52, 2.54]
+    ],
+    "height": 675
+  },
+  {
+    "id": "A7",
+    "sec": 6,
+    "label": "01   /   RECEIPT DETAIL",
+    "caption": "5,150 of what?",
+    "en": "The receipt says five thousand one hundred and fifty. The unit is missing.",
+    "hi": "रसीद में पाँच हज़ार एक सौ पचास लिखा है। लेकिन इकाई दर्ज नहीं है।",
+    "offset": 33,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "melange1",
+    "from": [272, 146, 997],
+    "to": [688, 248, 554],
+    "mark": [[847, 317, 159, 128, 1.99]],
+    "height": [534, 698]
+  },
+  {
+    "id": "A8",
+    "sec": 6,
+    "label": "01   /   RECONCILIATION",
+    "caption": "Verify the unit before counting stock.",
+    "en": "Until someone checks the unit, the system keeps this quantity out of available stock.",
+    "hi": "इकाई की पुष्टि होने तक सिस्टम इसे उपलब्ध स्टॉक में नहीं गिनता।",
+    "offset": 39,
+    "chSec": 45,
+    "afterTitle": false,
+    "img": "melange2",
+    "from": [252, 545, 1165],
+    "to": [265, 552, 712],
+    "mark": [
+      [279, 614, 509, 65, 1.35],
+      [281, 728, 377, 35, 3.25]
+    ],
+    "height": 562
+  }
+]

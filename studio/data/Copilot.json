@@ -1,0 +1,168 @@
+[
+  {
+    "sec": 6,
+    "label": "Copilot   /   Factory records",
+    "caption": "Is the order ready for cutting?",
+    "en": "Copilot helps production teams check orders, risks and commitments against factory records.",
+    "hi": "कोपायलट में फ़ैक्टरी के रिकॉर्ड से ऑर्डर, जोखिम और तय तारीखों की जाँच कीजिए।",
+    "img": "assistant",
+    "from": [
+      545,
+      86,
+      872
+    ],
+    "to": [
+      622,
+      258,
+      731
+    ],
+    "mark": [
+      [
+        643,
+        354,
+        234,
+        73,
+        2.3
+      ]
+    ],
+    "id": "P1",
+    "chSec": 30,
+    "offset": 0
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Private check",
+    "caption": "What still blocks cutting?",
+    "en": "The meeting is over. In Copilot, ask what still stands in the way of cutting.",
+    "hi": "मीटिंग हो चुकी है। कोपायलट में पूछिए, अब कटिंग में क्या रुकावट है?",
+    "img": "question",
+    "from": [
+      347,
+      87,
+      748
+    ],
+    "to": [
+      375,
+      180,
+      693
+    ],
+    "mark": [
+      [
+        397,
+        281,
+        645,
+        69,
+        1.3,
+        4.11
+      ],
+      [
+        399,
+        399,
+        212,
+        50,
+        4.08
+      ]
+    ],
+    "id": "P2",
+    "chSec": 30,
+    "offset": 6
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Release review",
+    "caption": "The meeting is on record. The handover isn’t.",
+    "en": "There it is. Merchandising still needs to record the file handover.",
+    "hi": "जवाब देखिए। मर्चेंडाइज़िंग टीम को फ़ाइल सौंपने की तारीख अभी दर्ज करनी है।",
+    "img": "answer",
+    "from": [
+      548,
+      132,
+      867
+    ],
+    "to": [
+      573,
+      232,
+      818
+    ],
+    "mark": [
+      [
+        594,
+        345,
+        504,
+        30,
+        1.7
+      ]
+    ],
+    "id": "P3",
+    "chSec": 30,
+    "offset": 12
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Evidence",
+    "caption": "The check names the gap and the team responsible.",
+    "en": "See the missing entry and its owner. This private check runs without an AI model.",
+    "hi": "यहाँ कमी और ज़िम्मेदार टीम दोनों दिखती हैं। इस जाँच के लिए ए आई मॉडल नहीं चाहिए।",
+    "img": "answer",
+    "from": [
+      565,
+      451,
+      835
+    ],
+    "to": [
+      803,
+      486,
+      591
+    ],
+    "mark": [
+      [
+        953,
+        558,
+        145,
+        71,
+        1.45,
+        3.54
+      ],
+      [
+        1225,
+        559,
+        115,
+        46,
+        3.36
+      ]
+    ],
+    "id": "P4",
+    "chSec": 30,
+    "offset": 18
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Decision",
+    "caption": "Confirm the handover before release.",
+    "en": "Now the planner knows whom to call and what to confirm before releasing the cut.",
+    "hi": "अब प्लानर को पता है कि कटिंग से पहले किससे बात करनी है और क्या पक्का करना है।",
+    "img": "answer",
+    "from": [
+      558,
+      166,
+      862
+    ],
+    "to": [
+      571,
+      233,
+      819
+    ],
+    "mark": [
+      [
+        597,
+        346,
+        494,
+        29,
+        1.48
+      ]
+    ],
+    "id": "P5",
+    "chSec": 30,
+    "offset": 24
+  }
+]

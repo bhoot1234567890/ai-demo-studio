@@ -1,0 +1,290 @@
+[
+  {
+    "id": "E1",
+    "sec": 5,
+    "label": "FROM ORDER TO DISPATCH",
+    "caption": "Demo Factory ERP",
+    "en": "Fifteen thousand polo shirts. Has the fabric arrived?",
+    "hi": "पंद्रह हज़ार पोलो शर्ट। क्या इनका कपड़ा आ गया है?",
+    "offset": 0,
+    "chSec": 90,
+    "afterTitle": false,
+    "lines": ["15,000 polos.", "Fabric ready?"],
+    "tag": ["BUYER ORDER", "15k", "AD-PL-1001", "POLO SHIRT   /   15,000 PCS"]
+  },
+  {
+    "id": "E2",
+    "sec": 6,
+    "label": "01   /   BUYER ORDER",
+    "caption": "Start with the buyer’s order.",
+    "en": "In Demo Factory, the order looks on track. Let’s check the fabric.",
+    "hi": "डेमो फ़ैक्टरी में ऑर्डर समय पर दिख रहा है। अब कपड़े का हाल देखते हैं।",
+    "offset": 5,
+    "chSec": 90,
+    "afterTitle": true,
+    "img": "polo",
+    "from": [248, 70, 1179],
+    "to": [260, 166, 1162],
+    "mark": [
+      [281, 252, 157, 59, 0.67, 2.4],
+      [294, 377, 150, 77, 1.62, 4.1],
+      [1220, 225, 58, 115, 3.84]
+    ],
+    "height": 680
+  },
+  {
+    "id": "E3",
+    "sec": 6,
+    "label": "01   /   FABRIC RECEIPTS",
+    "caption": "Open the goods received notes.",
+    "en": "The receiving team records deliveries against the style, right here.",
+    "hi": "स्टोर की टीम इसी स्टाइल के साथ कपड़े की रसीद दर्ज करती है।",
+    "offset": 11,
+    "chSec": 90,
+    "afterTitle": false,
+    "img": "pique-order",
+    "from": [243, 52, 1186],
+    "to": [248, 211, 749],
+    "mark": [
+      [605, 274, 94, 57, 1.55, 3.35],
+      [323, 363, 313, 31, 3.05]
+    ]
+  },
+  {
+    "id": "E4",
+    "sec": 6,
+    "label": "01   /   FABRIC RECEIPTS",
+    "caption": "6,000 metres ordered. No receipt recorded.",
+    "en": "Six thousand metres ordered. With no receipt on file, the next call is to the mill.",
+    "hi": "छह हज़ार मीटर का ऑर्डर है। रसीद दर्ज नहीं है, इसलिए मिल से पूछिए।",
+    "offset": 17,
+    "chSec": 90,
+    "afterTitle": false,
+    "img": "pique2",
+    "from": [250, 666, 1174],
+    "to": [265, 671, 714],
+    "mark": [
+      [277, 738, 477, 65, 1.35, 4.2],
+      [305, 837, 372, 39, 4.08]
+    ],
+    "height": [338, 543]
+  },
+  {
+    "id": "E5",
+    "sec": 5,
+    "label": "02   /   T-SHIRTS",
+    "caption": "A different order. A different risk.",
+    "en": "Now look at these eighteen thousand T-shirts. The order is at risk.",
+    "hi": "अब ये अठारह हज़ार टी शर्ट देखिए। इस ऑर्डर में देरी का खतरा है।",
+    "offset": 23,
+    "chSec": 90,
+    "afterTitle": false,
+    "img": "style",
+    "from": [253, 87, 1158],
+    "to": [263, 242, 573],
+    "mark": [
+      [648, 307, 89, 45, 2.14],
+      [292, 431, 153, 57, 1.4, 3.5]
+    ]
+  },
+  {
+    "id": "E6",
+    "sec": 6,
+    "label": "02   /   APPROVALS",
+    "caption": "The buyer’s purchase order is on file.",
+    "en": "The checklist shows who verified the purchase order, and when.",
+    "hi": "चेकलिस्ट में देखिए कि खरीद ऑर्डर की जाँच किसने की और कब की।",
+    "offset": 28,
+    "chSec": 90,
+    "afterTitle": false,
+    "img": "line-SOP",
+    "from": [263, 282, 1151],
+    "to": [274, 328, 567],
+    "mark": [
+      [301, 360, 330, 66, 1.44, 3.3],
+      [302, 477, 250, 63, 3.29]
+    ]
+  },
+  {
+    "id": "E7",
+    "sec": 6,
+    "label": "02   /   APPROVALS",
+    "caption": "Why was the fit check overridden?",
+    "en": "The buyer confirmed the fit by email. The formal sheet is still due.",
+    "hi": "खरीदार ने ईमेल पर फ़िट की पुष्टि की है। औपचारिक शीट अभी बाकी है।",
+    "offset": 34,
+    "chSec": 90,
+    "afterTitle": false,
+    "img": "line-SOP",
+    "from": [394, 286, 916],
+    "to": [501, 330, 723],
+    "mark": [
+      [892, 367, 116, 39, 1.24, 3.1],
+      [679, 536, 335, 68, 2.72]
+    ]
+  },
+  {
+    "id": "E8",
+    "sec": 6,
+    "label": "02   /   PRODUCTION TOTALS",
+    "caption": "18,000 cut. Half stitched.",
+    "en": "Half the order is stitched. The sewing team needs another hundred and twenty pieces.",
+    "hi": "आधे पीस सिल चुके हैं। टीम को एक सौ बीस पीस और चाहिए।",
+    "offset": 40,
+    "chSec": 90,
+    "afterTitle": false,
+    "img": "line-counts",
+    "from": [252, 205, 1164],
+    "to": [263, 275, 724],
+    "mark": [
+      [281, 393, 222, 93, 1.55, 3.42],
+      [731, 398, 215, 78, 3.31]
+    ],
+    "height": [577, 663]
+  },
+  {
+    "id": "E9",
+    "sec": 3,
+    "label": "03   /   LINE PLANNING",
+    "caption": "Find style AD-TS-2001 on Line 1.",
+    "en": "Find the T-shirt on line one.",
+    "hi": "लाइन एक पर टी शर्ट ढूँढिए।",
+    "offset": 46,
+    "chSec": 90,
+    "afterTitle": false,
+    "rack": 3
+  },
+  {
+    "id": "E10",
+    "sec": 3.5,
+    "label": "03   /   READY FOR LOADING",
+    "caption": "Choose the order and sewing line.",
+    "en": "Select the order and the sewing line.",
+    "hi": "ऑर्डर और सिलाई लाइन चुनिए।",
+    "offset": 49,
+    "chSec": 90,
+    "afterTitle": false,
+    "rack": 6
+  },
+  {
+    "id": "E11",
+    "sec": 4.5,
+    "label": "03   /   RACK LOCATION",
+    "caption": "Record 120 pieces on rack R-07.",
+    "en": "Enter a hundred and twenty pieces, on rack R zero seven.",
+    "hi": "एक सौ बीस पीस और रैक आर ज़ीरो सात दर्ज कीजिए।",
+    "offset": 52.5,
+    "chSec": 90,
+    "afterTitle": false,
+    "rack": 9.5
+  },
+  {
+    "id": "E12",
+    "sec": 4,
+    "label": "03   /   RACK ENTRY",
+    "caption": "R-07 now appears beside the order.",
+    "en": "Save it. The rack now appears beside the order.",
+    "hi": "सेव करते ही ऑर्डर के साथ रैक भी दिखता है।",
+    "offset": 57,
+    "chSec": 90,
+    "afterTitle": false,
+    "rack": 14
+  },
+  {
+    "id": "E13",
+    "sec": 2,
+    "label": "03   /   ORDER DETAILS",
+    "caption": "Open the linked order.",
+    "en": "Open that order.",
+    "hi": "ऑर्डर खोलिए।",
+    "offset": 61,
+    "chSec": 90,
+    "afterTitle": false,
+    "rack": 18
+  },
+  {
+    "id": "E14",
+    "sec": 4,
+    "label": "03   /   ORDER DETAILS",
+    "caption": "The rack, line and quantity are on the order.",
+    "en": "The team can see exactly what to collect.",
+    "hi": "अब टीम को पता है कि कहाँ से कितने पीस लेने हैं।",
+    "offset": 63,
+    "chSec": 90,
+    "afterTitle": false,
+    "rack": 20
+  },
+  {
+    "id": "E15",
+    "sec": 5,
+    "label": "04   /   JACKETS",
+    "caption": "6,000 jackets packed. How many delivered?",
+    "en": "At dispatch, six thousand jackets are packed. Thirty-five hundred delivered.",
+    "hi": "डिस्पैच पर छह हज़ार जैकेट पैक हैं। साढ़े तीन हज़ार भेजी गई हैं।",
+    "offset": 67,
+    "chSec": 90,
+    "afterTitle": false,
+    "img": "jackets",
+    "from": [258, 222, 1158],
+    "to": [785, 515, 627],
+    "mark": [
+      [833, 551, 105, 63, 1.32, 2.77],
+      [1015, 549, 121, 72, 2.6]
+    ],
+    "height": [625, 372]
+  },
+  {
+    "id": "E16",
+    "sec": 6,
+    "label": "04   /   ORDER BALANCE",
+    "caption": "2,500 jackets still due.",
+    "en": "Dispatch can see exactly what remains on this order. Two thousand five hundred jackets.",
+    "hi": "डिस्पैच टीम अब साफ़ देख सकती है कि ढाई हज़ार जैकेट भेजनी बाकी हैं।",
+    "offset": 72,
+    "chSec": 90,
+    "afterTitle": false,
+    "chart": {
+      "heading": "Jackets  /  NK-JK-4001",
+      "total": 6000,
+      "rows": [
+        ["Packed", 6000, "pcs"],
+        ["Delivered", 3500, "pcs"],
+        ["Still due", 2500, "pcs"]
+      ]
+    }
+  },
+  {
+    "id": "E17",
+    "sec": 6,
+    "label": "04   /   COMPLETED ORDER",
+    "caption": "A second order. All 22,000 delivered.",
+    "en": "Compare that with this T-shirt order. All twenty-two thousand pieces have been delivered.",
+    "hi": "अब टी शर्ट का ये ऑर्डर देखिए। पूरे बाईस हज़ार पीस डिलीवर हो चुके हैं।",
+    "offset": 78,
+    "chSec": 90,
+    "afterTitle": false,
+    "img": "shipped",
+    "from": [245, 97, 1185],
+    "to": [802, 419, 627],
+    "mark": [
+      [271, 300, 201, 65, 0.22, 1.24],
+      [1011, 530, 129, 79, 2.3, 4.41],
+      [1205, 529, 101, 69, 4.2]
+    ]
+  },
+  {
+    "id": "E18",
+    "sec": 6,
+    "label": "DEMO FACTORY ERP",
+    "caption": "From the buyer’s order to the last delivery.",
+    "en": "That’s Demo Factory. From the first fabric order to the last piece delivered.",
+    "hi": "ये है डेमो फ़ैक्टरी। कपड़े के पहले ऑर्डर से लेकर आख़िरी पीस की डिलीवरी तक।",
+    "offset": 84,
+    "chSec": 90,
+    "afterTitle": false,
+    "lines": ["22,000 sent.", "Zero due."],
+    "tag": ["DELIVERED", "100%", "HM-TS-5001", "T-SHIRT   /   22,000 PCS"],
+    "final": true,
+    "lime": true
+  }
+]

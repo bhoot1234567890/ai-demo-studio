@@ -1,0 +1,21 @@
+{
+  "name": "demo-factory-studio",
+  "private": true,
+  "scripts": {
+    "prepareVoice": "bun voice.ts --prepare",
+    "preview": "bun scenes.ts Sales --preview",
+    "render": "bun finish.ts Sales all",
+    "verify": "bun verify.ts Sales exports --decode",
+    "library": "bun library.ts"
+  },
+  "dependencies": {
+    "@echogarden/espeak-ng-emscripten": "0.3.5",
+    "@huggingface/transformers": "3.8.1",
+    "kokoro-js": "1.2.1",
+    "playwright": "1.61.1"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/darwin-arm64": "4.1.5",
+    "@ffprobe-installer/darwin-arm64": "5.0.1"
+  }
+}

@@ -1,0 +1,393 @@
+[
+  {
+    "id": "S1",
+    "sec": 6,
+    "label": "PRODUCTION PLANNING",
+    "caption": "What’s holding up Line 1?",
+    "en": "Eighteen thousand T-shirts. Line one starts tomorrow. Can we cut?",
+    "hi": "अठारह हज़ार टी शर्ट। कल लाइन एक शुरू होगी। क्या कटिंग कर सकते हैं?",
+    "offset": 0,
+    "chSec": 90,
+    "lines": [
+      "18,000 tees.",
+      "Can we cut?"
+    ],
+    "tag": [
+      "BUYER ORDER",
+      "18k",
+      "AD-TS-2001",
+      "T-SHIRT    /    18,000 PCS"
+    ]
+  },
+  {
+    "id": "S2",
+    "sec": 6,
+    "label": "Buyer order   /   ERP API",
+    "caption": "The confirmed order comes in through the ERP API.",
+    "en": "Start with the buyer’s order. The factory’s ERP sends the details through its API.",
+    "hi": "शुरुआत खरीदार के ऑर्डर से होती है। ई आर पी से ए पी आई के ज़रिए ब्योरा आता है।",
+    "offset": 6,
+    "chSec": 90,
+    "img": "style",
+    "from": [
+      263,
+      267,
+      561
+    ],
+    "to": [
+      274,
+      285,
+      556
+    ],
+    "afterTitle": true,
+    "detail": "order"
+  },
+  {
+    "id": "S3",
+    "sec": 6,
+    "label": "Merchandising   /   Bulk order",
+    "caption": "Which approvals are still open?",
+    "en": "Merchandising can see which samples are approved and what’s missing for bulk production.",
+    "hi": "मर्चेंडाइज़िंग टीम देखती है कि बल्क उत्पादन के लिए कौन सी मंज़ूरियाँ अभी बाकी हैं।",
+    "offset": 12,
+    "chSec": 90,
+    "img": "live-merch-final",
+    "from": [
+      238,
+      75,
+      1181
+    ],
+    "to": [
+      256,
+      360,
+      864
+    ],
+    "height": [
+      650,
+      631
+    ],
+    "mark": [
+      [
+        268,
+        102,
+        229,
+        62,
+        0.1,
+        1.56
+      ],
+      [
+        272,
+        491,
+        236,
+        153,
+        2.15,
+        3.69
+      ],
+      [
+        661,
+        533,
+        265,
+        72,
+        3.43
+      ]
+    ]
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Private check",
+    "caption": "What still blocks cutting?",
+    "en": "The meeting is over. In Copilot, ask what still stands in the way of cutting.",
+    "hi": "मीटिंग हो चुकी है। कोपायलट में पूछिए, अब कटिंग में क्या रुकावट है?",
+    "img": "question",
+    "from": [
+      347,
+      87,
+      748
+    ],
+    "to": [
+      375,
+      180,
+      693
+    ],
+    "mark": [
+      [
+        397,
+        281,
+        645,
+        69,
+        1.3,
+        4.11
+      ],
+      [
+        399,
+        399,
+        212,
+        50,
+        4.08
+      ]
+    ],
+    "id": "S4",
+    "chSec": 90,
+    "offset": 18
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Release review",
+    "caption": "The meeting is on record. The handover isn’t.",
+    "en": "There it is. Merchandising still needs to record the file handover.",
+    "hi": "जवाब देखिए। मर्चेंडाइज़िंग टीम को फ़ाइल सौंपने की तारीख अभी दर्ज करनी है।",
+    "img": "answer",
+    "from": [
+      548,
+      132,
+      867
+    ],
+    "to": [
+      573,
+      232,
+      818
+    ],
+    "mark": [
+      [
+        594,
+        345,
+        504,
+        30,
+        1.7
+      ]
+    ],
+    "id": "S5",
+    "chSec": 90,
+    "offset": 24
+  },
+  {
+    "sec": 6,
+    "label": "Copilot   /   Evidence",
+    "caption": "The check names the gap and the team responsible.",
+    "en": "See the missing entry and its owner. This private check runs without an AI model.",
+    "hi": "यहाँ कमी और ज़िम्मेदार टीम दोनों दिखती हैं। इस जाँच के लिए ए आई मॉडल नहीं चाहिए।",
+    "img": "answer",
+    "from": [
+      565,
+      451,
+      835
+    ],
+    "to": [
+      803,
+      486,
+      591
+    ],
+    "mark": [
+      [
+        953,
+        558,
+        145,
+        71,
+        1.45,
+        3.54
+      ],
+      [
+        1225,
+        559,
+        115,
+        46,
+        3.36
+      ]
+    ],
+    "id": "S6",
+    "chSec": 90,
+    "offset": 30
+  },
+  {
+    "id": "S7",
+    "sec": 6,
+    "label": "Planning   /   Line 1",
+    "caption": "Work back from the sewing date.",
+    "en": "While the team follows up, planning checks the sewing slot on line one.",
+    "hi": "इस बीच प्लानिंग टीम लाइन एक पर सिलाई की तारीख देखती है।",
+    "offset": 36,
+    "chSec": 90,
+    "img": "timeline",
+    "from": [
+      254,
+      315,
+      1168
+    ],
+    "to": [
+      259,
+      351,
+      423
+    ],
+    "mark": [
+      [
+        395,
+        426,
+        257,
+        47,
+        2.52
+      ]
+    ]
+  },
+  {
+    "id": "S8",
+    "sec": 6,
+    "label": "Purchasing   /   Fabric",
+    "caption": "Book the fabric by style and shade.",
+    "en": "For the same style, sourcing checks fabric quantities by shade and tracks the mill’s delivery.",
+    "hi": "इसी स्टाइल के लिए टीम हर रंग का कपड़ा बुक करती है और मिल की डिलीवरी देखती है।",
+    "offset": 42,
+    "chSec": 90,
+    "img": "live-booking-selected",
+    "from": [
+      262,
+      77,
+      684
+    ],
+    "to": [
+      276,
+      270,
+      721
+    ],
+    "detail": "booking"
+  },
+  {
+    "sec": 6,
+    "label": "Android   /   Receiving",
+    "caption": "Roll 007 matches the declared weight.",
+    "en": "At receiving, the Android app shows twenty kilos on the scale, exactly as declared.",
+    "hi": "स्टोर में एंड्रॉयड ऐप पर रोल का वज़न देखिए। पूरे बीस किलो, जितना लिखा था।",
+    "native": "weigh",
+    "img": "weigh",
+    "id": "S9",
+    "chSec": 90,
+    "offset": 48
+  },
+  {
+    "sec": 6,
+    "label": "Android   /   Inspection",
+    "caption": "Check the width at three points on the roll.",
+    "en": "Inspectors measure the same roll at three points and log any defects.",
+    "hi": "इंस्पेक्टर उसी रोल की चौड़ाई तीन जगह मापते हैं और खराबी दर्ज करते हैं।",
+    "native": "inspection",
+    "img": "inspection",
+    "id": "S10",
+    "chSec": 90,
+    "offset": 54
+  },
+  {
+    "id": "S11",
+    "sec": 6,
+    "label": "Production   /   Cutting plan",
+    "caption": "Plan cuts around the sewing schedule.",
+    "en": "Once approvals are in, the cutting room plans each day around the sewing schedule.",
+    "hi": "मंज़ूरी मिलने पर सिलाई की तारीख के हिसाब से हर दिन की कटिंग तय होती है।",
+    "offset": 60,
+    "chSec": 90,
+    "img": "cutplan",
+    "from": [
+      259,
+      305,
+      1004
+    ],
+    "to": [
+      264,
+      314,
+      988
+    ],
+    "detail": "cut"
+  },
+  {
+    "sec": 6,
+    "label": "Android   /   Line 1",
+    "caption": "Enter 120 pieces for the hour.",
+    "en": "On line one, the supervisor enters a hundred and twenty pieces for the hour.",
+    "hi": "लाइन एक पर सुपरवाइज़र इस घंटे के एक सौ बीस पीस दर्ज करते हैं।",
+    "native": "hourly",
+    "img": "hourly-0",
+    "id": "S12",
+    "chSec": 90,
+    "offset": 66
+  },
+  {
+    "id": "S13",
+    "sec": 6,
+    "label": "Production   /   Office",
+    "caption": "18,000 cut. 9,000 stitched.",
+    "en": "Back in the office, all eighteen thousand are cut. Half have been stitched.",
+    "hi": "ऑफ़िस में गिनती देखिए। अठारह हज़ार कट चुके हैं। आधे सिल गए हैं।",
+    "offset": 72,
+    "chSec": 90,
+    "img": "line-counts",
+    "from": [
+      252,
+      205,
+      1164
+    ],
+    "to": [
+      263,
+      275,
+      724
+    ],
+    "mark": [
+      [
+        281,
+        393,
+        222,
+        93,
+        1.55,
+        3.42
+      ],
+      [
+        731,
+        398,
+        215,
+        78,
+        3.31
+      ]
+    ],
+    "height": [
+      577,
+      663
+    ]
+  },
+  {
+    "id": "S14",
+    "sec": 6,
+    "label": "Dispatch",
+    "caption": "What actually shipped?",
+    "en": "At dispatch, each delivery challan tells you what shipped and what’s still due.",
+    "hi": "डिस्पैच में हर चालान से पता चलता है कि कितने पीस भेजे और कितने बाकी हैं।",
+    "offset": 78,
+    "chSec": 90,
+    "icon": "carton",
+    "title": "What’s still due?",
+    "kicker": "DELIVERY CHALLAN    /    EACH SHIPMENT",
+    "bullets": [
+      "Record the shipment",
+      "Check delivered quantity",
+      "Review the remaining balance"
+    ]
+  },
+  {
+    "id": "S15",
+    "sec": 6,
+    "label": "LIVE WALKTHROUGH",
+    "caption": "From the buyer’s PO to the last carton.",
+    "en": "Bring one of your orders. We’ll trace it together, from purchase to dispatch.",
+    "hi": "अपना एक ऑर्डर लाइए। हम साथ में खरीद से डिस्पैच तक हर कदम देखेंगे।",
+    "offset": 84,
+    "chSec": 90,
+    "tag": [
+      "ORDER SIZE",
+      "18k",
+      "AD-TS-2001",
+      "BUYER ORDER   /   DISPATCH"
+    ],
+    "lines": [
+      "Bring one order.",
+      "See it live."
+    ],
+    "lime": true,
+    "final": true
+  }
+]
