@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
-const [name = "Quickstart", ...options] = process.argv.slice(2);
+const [name = "Proofroom", ...options] = process.argv.slice(2);
 if (!/^[\w-]+$/.test(name))
   throw Error("Supply a film ID followed by --ocr if desired");
 const dest = resolve(
@@ -8,12 +8,13 @@ const dest = resolve(
 );
 process.chdir(import.meta.dir);
 const { media, probe, log } = await import("./tools");
+const { cuesFor, isStory } = await import("./film");
+const { moments } = await import("./timing");
 const ocr = options.includes("--ocr");
 const words = (process.env.DEMO_BLOCKLIST || "")
   .split(",")
   .map((x) => x.trim().normalize("NFKC").toLowerCase())
   .filter(Boolean);
-const cues = await Bun.file("data/" + name + ".json").json();
 const out = "review/audit-" + name;
 mkdirSync(out, { recursive: true });
 let count = 0;
@@ -27,8 +28,8 @@ function inspect(label: string, text: string) {
     );
   if (hit) findings.push(label);
 }
-inspect("timeline", JSON.stringify(cues));
-for (const lang of ["en", "hi"]) {
+for (const lang of ["en", "hi"] as const) {
+  inspect(lang + " timeline", JSON.stringify(await cuesFor(name, lang)));
   const f = join(dest, name + "." + lang);
   const { streams, format } = probe(f + ".mp4");
   inspect(
@@ -50,50 +51,65 @@ if (await html.exists())
       "",
     ),
   );
-let offset = 0;
-// Bilingual cuts share a picture master. Check a start and focus frame per shot.
-for (const [i, s] of cues.entries()) {
-  for (const [state, seconds] of [
-    ["start", Math.min(0.47, s.sec / 3)],
-    ["focus", s.sec * 0.72],
-  ] as const) {
-    const key = String(i + 1).padStart(2, "0") + "-" + state;
-    const png = media([
-      "-ss",
-      String(offset + seconds),
-      "-i",
-      join(dest, name + ".en.mp4"),
-      "-frames:v",
-      "1",
-      "-vf",
-      "scale=1440:810",
-      "-f",
-      "image2pipe",
-      "-c:v",
-      "png",
-      "pipe:1",
-    ]);
-    await Bun.write(out + "/" + key + ".png", png);
-    count++;
-    if (ocr) {
-      const o = Bun.spawnSync(
-        [
-          "tesseract",
-          "stdin",
-          "stdout",
-          "--psm",
-          "11",
-          "-l",
-          process.env.DEMO_OCR_LANG || "eng",
-        ],
-        { stdin: png, env: { ...process.env, OMP_THREAD_LIMIT: "1" } },
-      );
-      if (o.exitCode)
-        throw Error("OCR failed. Check Tesseract and language files.");
-      inspect(key, o.stdout.toString());
-    }
+type Look = { file: string; key: string; at: number };
+const looks: Look[] = [];
+// Each story edition has its own picture. Factory films share one between languages.
+for (const lang of isStory(name)
+  ? (["en", "hi"] as const)
+  : (["en"] as const)) {
+  let offset = 0;
+  for (const [i, s] of (await cuesFor(name, lang)).entries()) {
+    const times = isStory(name)
+      ? [0.47, ...moments(s)]
+      : [Math.min(0.47, s.sec / 3), s.sec * 0.72];
+    for (const [j, at] of times.entries())
+      looks.push({
+        file: join(dest, name + "." + lang + ".mp4"),
+        key: [
+          lang,
+          String(i + 1).padStart(2, "0"),
+          String(j + 1).padStart(2, "0"),
+        ].join("-"),
+        at: offset + at,
+      });
+    offset += s.sec;
   }
-  offset += s.sec;
+}
+for (const { file, key, at } of looks) {
+  const png = media([
+    "-ss",
+    String(at),
+    "-i",
+    file,
+    "-frames:v",
+    "1",
+    "-vf",
+    "scale=1440:810",
+    "-f",
+    "image2pipe",
+    "-c:v",
+    "png",
+    "pipe:1",
+  ]);
+  await Bun.write(out + "/" + key + ".png", png);
+  count++;
+  if (ocr) {
+    const o = Bun.spawnSync(
+      [
+        "tesseract",
+        "stdin",
+        "stdout",
+        "--psm",
+        "11",
+        "-l",
+        process.env.DEMO_OCR_LANG || "eng",
+      ],
+      { stdin: png, env: { ...process.env, OMP_THREAD_LIMIT: "1" } },
+    );
+    if (o.exitCode)
+      throw Error("OCR failed. Check Tesseract and language files.");
+    inspect(key, o.stdout.toString());
+  }
 }
 log(
   "Review " +

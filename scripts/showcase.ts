@@ -3,17 +3,16 @@ import { join } from "node:path";
 const root = join(import.meta.dir, "..");
 process.chdir(join(root, "studio"));
 const { media, probe, log } = await import("../studio/tools");
-const story = await Bun.file("data/Quickstart.json").json();
-if (
-  story[0].product !== "Proofroom" ||
-  story[0].title !== "One tap to approve a cover"
-)
-  throw Error("Run the original Proofroom demo first.");
 const output = join(root, "examples/showcase");
 mkdirSync(output, { recursive: true });
-for (const lang of ["en", "hi"]) {
-  const from = "exports/Quickstart." + lang;
-  const dest = join(output, "Proofroom." + lang);
+for (const name of [
+  "Proofroom.en",
+  "Proofroom.hi",
+  "Training.en",
+  "Training.hi",
+]) {
+  const from = "exports/" + name;
+  const dest = join(output, name);
   media([
     "-i",
     from + ".mp4",
@@ -50,7 +49,7 @@ for (const lang of ["en", "hi"]) {
   if (
     streams.length !== 3 ||
     streams[0].width !== 1280 ||
-    +streams[0].nb_frames !== 600 ||
+    streams[0].nb_frames !== probe(from + ".mp4").streams[0].nb_frames ||
     streams[2].codec_name !== "mov_text"
   )
     throw Error("Preview mismatch");
@@ -59,9 +58,9 @@ for (const lang of ["en", "hi"]) {
 }
 media([
   "-ss",
-  "3.4",
+  "4",
   "-i",
-  "exports/Quickstart.en.mp4",
+  "exports/Proofroom.en.mp4",
   "-vf",
   "scale=1440:810:flags=lanczos",
   "-q:v",

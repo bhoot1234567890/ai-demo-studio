@@ -1,10 +1,11 @@
+import { cuesFor } from "./film";
 import { ff, media, probe, duration, log, type Cue } from "./tools";
 import { join } from "node:path";
 const [name = "Lifecycle", dir = "exports"] = process.argv.slice(2);
 if (!/^[\w-]+$/.test(name)) throw Error("Bad name");
-const cues: Cue[] = await Bun.file("data/" + name + ".json").json();
-const len = duration(cues);
 for (const l of ["en", "hi"] as const) {
+  const cues: Cue[] = await cuesFor(name, l);
+  const len = duration(cues);
   const code = l === "hi" ? "hin" : "eng";
   const f = join(dir, name + "." + l);
   const meta = probe(f + ".mp4");
@@ -119,7 +120,7 @@ for (const l of ["en", "hi"] as const) {
     [
       name,
       l,
-      len + "s",
+      len.toFixed(1) + "s",
       v.nb_frames + " frames",
       caps.length + " captions",
       loud + " LUFS",

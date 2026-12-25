@@ -19,7 +19,7 @@ const out = resolve(path);
 if (existsSync(out)) throw Error("Choose a new directory");
 const assets: string[] = await Bun.file("factory-assets.json").json();
 const files =
-  "package.json bun.lock tools.ts captions.ts assemble.ts factory.js stage.js lifecycle.js mix.ts cuts.ts score.ts finish.ts hindi.ts render.ts scenes.ts voice.ts verify.ts library.ts Watch.html android.js mobile.ts player.ts factory-assets.json README.md".split(
+  "package.json bun.lock tools.ts film.ts timing.ts captions.ts assemble.ts factory.js stage.js lifecycle.js mix.ts cuts.ts score.ts finish.ts hindi.ts render.ts scenes.ts voice.ts verify.ts library.ts Watch.html android.js mobile.ts player.ts factory-assets.json README.md".split(
     " ",
   );
 for (const key of ["data", "stills"])

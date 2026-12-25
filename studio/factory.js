@@ -139,7 +139,7 @@ function footer(s, t) {
 }
 window.factoryFrame = (s, t, preview) => {
   g.save();
-  if (s.product) walkthrough(s, t);
+  if (s.film) guide(s, t);
   else if (s.id.startsWith("L")) window.garment(s, t);
   else if (s.tag) plate(s, t);
   else {

@@ -1,16 +1,18 @@
 import { subtitles } from "./captions";
 import { existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { cuesFor, isStory } from "./film";
 import { log, media, duration, probe, type Cue } from "./tools";
 const [name, lang, master, out = "exports"] = process.argv.slice(2);
 if (!name?.match(/^[\w-]+$/) || !(lang === "en" || lang === "hi"))
   throw Error("Use bun mix.ts Film en|hi [music-master.mp4] [outDir]");
-const cues: (Cue & { product?: string; title?: string })[] = await Bun.file(
-  "data/" + name + ".json",
-).json();
+const cues: (Cue & { product?: string; title?: string })[] = await cuesFor(
+  name,
+  lang,
+);
 const len = duration(cues);
-const base = master || "build/" + name + ".mp4";
 const path = "build/" + name + "." + lang;
+const base = master || (isStory(name) ? path : "build/" + name) + ".mp4";
 const file = join(out, name + "." + lang);
 mkdirSync(out, { recursive: true });
 if (resolve(base) === resolve(file + ".mp4"))
@@ -81,4 +83,4 @@ if (
   Math.abs(Number(report.format.duration) - len) > 0.08
 )
   throw Error("Invalid export.");
-log("Wrote " + file + ".mp4  " + len + "s");
+log("Wrote " + file + ".mp4  " + len.toFixed(1) + "s");
