@@ -17,7 +17,7 @@ bun run verify
 
 Installation can download packages, the browser and model weights. Skip browser installation if the matching Chromium build is installed. Skip model preparation when the weights are in `~/.cache/erp-demo` or DEMO_MODELS. Narration runs on the CPU with remote model access disabled. [Kokoro](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) uses af_heart for English and hf_beta for Hindi with local [eSpeak NG](https://github.com/echogarden-project/espeak-ng-emscripten) phonemes.
 
-Review the PNGs in `review/`. The render writes two Sales MP4 files and SRTs to `exports/`. Both editions use English screen graphics, stereo audio and selectable captions. Rendering produces a music master, WAV narration tracks and raw SRTs in `build/`. Run `bun finish.ts Sales mix` to remix an existing master without downloading a model. Git excludes these large files.
+Review the PNGs in `review/`. The render writes two Sales MP4 files and SRTs to `exports/`. Both editions use English screen graphics, stereo audio and selectable captions. Rendering produces a music master, WAV narration tracks and raw SRTs in `build/`. Run `bun finish.ts Sales mix` to remix an existing master without downloading a model. Stories captured with the recorder are timed by their voice instead. See [the recording guide](../docs/recording.md). Git excludes these large files.
 
 ## Make a sales kit
 
@@ -33,7 +33,7 @@ In the original studio run `bun brand.ts ../new-studio "Sample Mill" "सैं�
 ## Edit the story
 
 1. Edit the en and hi strings in `data/Sales.json`. Use enSpeak or hiSpeak for pronunciation. Aim for short phrases. The narration pass rejects a line if it needs excessive acceleration.
-2. Preview individual scenes with `bun scenes.ts Sales S4 S5 --preview`. After a full visual render, regenerate the same two scenes without the preview flag and run `bun assemble.ts Sales`. Use `bun finish.ts Sales voice` to regenerate narration and mix it with the master.
+2. Preview individual scenes with `bun scenes.ts Sales S4 S5 --preview`. Scenes render several at a time and an unchanged scene is reused, so run `bun finish.ts Sales all` after any change. Use `bun finish.ts Sales voice` to regenerate narration and mix it with the existing master.
 3. Web screenshots in stills are framed in 1440 × 900 CSS coordinates. The from and to arrays contain left, top and width. A mark contains x, y, width, height and optional start and end times in seconds. Tablet panels use the native frame coordinates in android.js. The rack animation is shared in stage.js.
 4. When changing durations, update offset, chSec, chapter boundaries in lifecycle.js and the Watch.html catalogue. Use whole frames at 30 fps. The Factory film shares scenes with the four 45-second chapters. Run `bun cuts.ts` after changing their JSON. Rack uses render.ts. Other films have their own scene IDs.
 

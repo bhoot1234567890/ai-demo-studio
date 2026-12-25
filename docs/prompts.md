@@ -18,15 +18,15 @@ A good Proofroom answer is “Did version three get approved?” The review coun
 
 ## 4. Direct the camera
 
-> Inspect each start and focus image at 50 percent scale. Mark missing context, unreadable digits, cropped labels, stale loading states and any customer identifiers. Keep important evidence readable for at least one beat. Adjust the camera rectangles and repeat the preview. Use one movement per decision.
+> Inspect every preview frame at 50 percent scale: each target before the click, each click result and each scene ending. Mark missing context, unreadable digits, cropped dialogs, labels hidden by a callout, stale loading states and any customer identifiers. Add an around selector where a number needs its label, and a callout where the target needs a word. Repeat the preview. Keep one movement per decision.
 
 ## 5. Write and time the voice
 
-> Draft a direct English sentence and natural spoken Hindi for every scene. Say the visible action or consequence. Avoid promotional adjectives. Preserve quantities, units and speaker intent. Use pronunciation overrides for acronyms when needed. Run the local voice pass and shorten overlong lines. Do not send text, audio or screenshots to a hosted speech provider.
+> Draft a direct English sentence and natural spoken Hindi for every line. Say the visible action or consequence. Avoid promotional adjectives. Preserve quantities, units and speaker intent. Use pronunciation overrides for acronyms and for English words inside Hindi text. The speech sets the length of each scene, so keep to one idea per line and split a line the Hindi pass cannot phonemize. Do not send text, audio or screenshots to a hosted speech provider.
 
 ## 6. Review the finished video
 
-> Render with bun run demo ./local-demo.json. Review the decoded video, embedded subtitle text, loudness, caption timing and sampled frames. Try watching on mute. Check the opening, action and final evidence on a small screen. Compare each claim to evidence.json. Return file links, test results and remaining limitations. Keep the materials local.
+> Render with bun run demo ./local-demo.json. Review the decoded video, embedded subtitle text, loudness, caption timing and sampled frames. Try watching on mute. Check the opening, action and final evidence on a small screen. Compare each claim to captures/<id>/evidence.json. Return file links, test results and remaining limitations. Keep the materials local.
 
 ## 7. Adapt the same story for a sale
 

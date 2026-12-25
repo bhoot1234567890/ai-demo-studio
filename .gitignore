@@ -36,5 +36,3 @@ playwright-report/
 **/.auth/
 **/local-*.json
 studio/stills/local-*.png
-studio/data/Quickstart.json
-studio/stills/quickstart-*.png

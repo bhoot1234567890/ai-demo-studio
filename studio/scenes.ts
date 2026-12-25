@@ -1,144 +1,99 @@
 import { chromium } from "playwright";
-import { mkdirSync, existsSync, renameSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync } from "node:fs";
+import { cpus } from "node:os";
+import {
+  cuesFor,
+  ENCODE,
+  isStory,
+  roughCues,
+  sceneFile,
+  scriptsFor,
+  stillPath,
+  stillsFor,
+} from "./film";
+import { moments, type Lang } from "./timing";
 import { ff, log, probe } from "./tools";
-const [name = "Factory", ...options] = process.argv.slice(2);
-const stills = options.includes("--preview");
-const cues = await Bun.file("data/" + name + ".json").json();
-const keys = options.filter((k) => !k.startsWith("--"));
+declare const window: {
+  load(files: Record<string, string>): Promise<void>;
+  forget(keep: string[]): void;
+  factoryFrame(scene: unknown, t: number, small: boolean): string;
+};
+const [name = "Sales", ...options] = process.argv.slice(2);
+const preview = options.includes("--preview"),
+  story = isStory(name);
+const lang = options.find((k): k is Lang => k === "en" || k === "hi");
+if (story && !lang) throw Error("Use bun scenes.ts " + name + " en|hi");
+const cues =
+  story && preview
+    ? await roughCues(name, lang!)
+    : await cuesFor(name, lang ?? "en");
+const keys = options.filter((k) => !k.startsWith("--") && k !== lang);
 const shots = cues.filter(
   (s: { id: string }) => !keys.length || keys.includes(s.id),
 );
 if (!shots.length) throw Error("No shots requested");
-const inputs = new Set<string>(
-  shots.map((s: { img?: string }) => s.img).filter(Boolean),
-);
-if (shots.some((s: { native?: string }) => s.native === "hourly")) {
-  for (const q of [0, 1, 12, 120]) inputs.add("hourly-" + q);
-}
-if (shots.some((s: { rack?: number }) => s.rack != null)) {
-  for (const n of [
-    "timeline",
-    "manual",
-    "choice",
-    "selected",
-    "line",
-    "one",
-    "two",
-    "qty",
-    "r",
-    "r0",
-    "full",
-    "row",
-    "verified",
-    "overview",
-  ])
-    inputs.add(n);
-}
+for (const s of shots)
+  if (!/^[A-Z]\d+$/.test(s.id)) throw Error("Scene needs an ID");
 for (const dir of ["build/scenes", "review"])
   mkdirSync(dir, { recursive: true });
+const scripts = await Promise.all(
+  scriptsFor(shots[0]).map((file) => Bun.file(file).text()),
+);
+const queue = [...shots];
 const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
-try {
+async function work() {
   const p = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   await p.route("**/*", (r) => r.abort());
-  for (const script of [
-    "stage.js",
-    "factory.js",
-    "lifecycle.js",
-    "android.js",
-    ...(name === "Quickstart" ? ["walkthrough.js"] : []),
-  ])
-    await p.addScriptTag({ content: await Bun.file(script).text() });
-  for (const key of inputs) {
-    const d =
-      "data:image/png;base64," +
-      Buffer.from(
-        await Bun.file("stills/" + key + ".png").arrayBuffer(),
-      ).toString("base64");
-    await p.evaluate(
-      async (f) =>
-        await (
-          window as typeof window & {
-            load: (f: Record<string, string>) => Promise<void>;
-          }
-        ).load(f),
-      { [key]: d },
-    );
-  }
-  for (const s of shots) {
-    if (!/^[A-Z]\d+$/.test(s.id)) throw Error("Scene needs an ID");
-    const file = "build/scenes/" + s.id + ".mp4";
-    if (
-      options.includes("--resume") &&
-      !stills &&
-      existsSync(file) &&
-      Math.abs(Number(probe(file).format.duration) - s.sec) < 0.05
-    )
+  for (const content of scripts) await p.addScriptTag({ content });
+  let loaded: string[] = [];
+  for (let s = queue.shift(); s; s = queue.shift()) {
+    const file = await sceneFile(s);
+    if (!preview && existsSync(file)) {
+      log(s.id + " unchanged");
       continue;
+    }
+    const need = stillsFor(s);
+    await p.evaluate((keep) => window.forget(keep), need);
+    for (const key of need.filter((k) => !loaded.includes(k))) {
+      const png = Buffer.from(await Bun.file(stillPath(s, key)).arrayBuffer());
+      await p.evaluate((f) => window.load(f), {
+        [key]: "data:image/png;base64," + png.toString("base64"),
+      });
+    }
+    loaded = need;
     const grab = async (t: number) =>
       Buffer.from(
         await p.evaluate(
-          ({ s, t, stills }) =>
-            (
-              window as typeof window & {
-                factoryFrame: (
-                  scene: unknown,
-                  t: number,
-                  small: boolean,
-                ) => string;
-              }
-            ).factoryFrame(s, t, stills),
-          { s, t, stills },
+          ({ s, t, preview }) => window.factoryFrame(s, t, preview),
+          { s, t, preview },
         ),
         "base64",
       );
-    if (stills) {
-      for (const [f, t] of [
-        ["start", 0.47],
-        ["focus", s.sec * 0.72],
-      ] as const)
-        await Bun.write("review/" + s.id + "-" + f + ".png", await grab(t));
+    if (preview) {
+      const looks: [string, number][] = story
+        ? moments(s).map((t, i) => [[name, lang, s.id, i + 1].join("-"), t])
+        : [
+            [s.id + "-start", 0.47],
+            [s.id + "-focus", s.sec * 0.72],
+          ];
+      for (const [f, t] of looks)
+        await Bun.write("review/" + f + ".png", await grab(t));
     } else {
-      const tmp = file + ".writing.mp4";
+      const tmp = file + ".writing.mp4",
+        frames = Math.round(s.sec * 30);
       const proc = Bun.spawn(
         [
           ff,
-          "-loglevel",
-          "error",
-          "-nostdin",
-          "-y",
-          "-f",
-          "image2pipe",
-          "-framerate",
-          "30",
-          "-vcodec",
-          "mjpeg",
-          "-i",
-          "pipe:0",
-          "-c:v",
-          "libx264",
-          "-preset",
-          "veryfast",
-          "-threads",
-          "5",
-          "-crf",
-          "15",
-          "-pix_fmt",
-          "yuv420p",
-          "-vf",
-          "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,setsar=1",
-          "-colorspace",
-          "bt709",
-          "-color_primaries",
-          "bt709",
-          "-color_trc",
-          "bt709",
-          "-an",
+          ..."-loglevel error -nostdin -y -f image2pipe -framerate 30 -vcodec mjpeg -i pipe:0".split(
+            " ",
+          ),
+          ...ENCODE,
           tmp,
         ],
         { stdin: "pipe", stderr: "inherit", stdout: "inherit" },
       );
       try {
-        for (let i = 0; i < Math.round(s.sec * 30); i++) {
+        for (let i = 0; i < frames; i++) {
           const b = await grab(i / 30);
           if (b.length < 8000) throw Error("Blank frame " + s.id);
           proc.stdin.write(b);
@@ -148,13 +103,17 @@ try {
         await proc.stdin.end();
       }
       if ((await proc.exited) !== 0) throw Error("Scene encode failed " + s.id);
-      const stream = probe(tmp).streams[0];
-      if (Number(stream.nb_frames) !== Math.round(s.sec * 30))
+      if (Number(probe(tmp).streams[0].nb_frames) !== frames)
         throw Error("Frame mismatch " + s.id);
       renameSync(tmp, file);
     }
-    log(s.id + " " + s.sec + "s " + s.caption);
+    log(s.id + " " + s.sec.toFixed(1) + "s " + s.caption);
   }
+}
+try {
+  // Each scene uses a browser page and an encoder, so leave some cores free.
+  const workers = Math.min(shots.length, 6, Math.ceil(cpus().length / 2));
+  await Promise.all(Array.from({ length: workers }, work));
 } finally {
   await browser.close();
 }

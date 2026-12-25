@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stockroom • Deliveries</title>
+<style>
+ *{box-sizing:border-box}body{margin:0;font:18px/1.45 "Helvetica Neue",Arial,sans-serif;background:#f3f5f8;color:#17202c}
+ nav{background:#fff;border-bottom:1px solid #d8dde5;padding:20px 56px;display:flex;justify-content:space-between;align-items:center}
+ .logo{font-size:25px;font-weight:740;letter-spacing:-1px}
+ main{display:grid;grid-template-columns:470px 1fr;gap:32px;width:1328px;margin:34px auto}
+ section{background:#fff;border:1px solid #d8dde5;border-radius:18px;padding:26px 28px}
+ h1{font-size:27px;margin:0 0 18px;letter-spacing:-.6px}h2{font-size:34px;margin:0;letter-spacing:-1px}
+ .muted{color:#5d6978}
+ .item{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:#fff;border:1px solid #d8dde5;border-radius:12px;padding:17px 18px;margin-bottom:12px;font:inherit;color:inherit}
+ .item b{display:block;font-size:20px}
+ button.item{cursor:pointer}.open button.item{border-color:#2856ef;box-shadow:0 0 0 1px #2856ef}
+ .tag{border-radius:99px;padding:5px 14px;font-size:16px;font-weight:600;background:#fff0d5;color:#8a4510;white-space:nowrap}
+ .tag.good{background:#e2f5e8;color:#125e38}
+ .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+ .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:24px 0}
+ .facts div{background:#f3f5f8;border-radius:12px;padding:15px 18px}.facts b{display:block;font-size:26px}
+ .boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0 26px}
+ .boxes button{font:600 19px/1.4 "Helvetica Neue",Arial,sans-serif;padding:24px 10px;border:2px dashed #aeb8c7;border-radius:12px;background:#fff;color:#44505f;cursor:pointer}
+ .boxes button[aria-pressed=true]{border:2px solid #1c7a48;background:#e2f5e8;color:#125e38}
+ .main{width:100%;border:0;border-radius:12px;background:#2856ef;color:#fff;padding:18px;font:650 21px/1.4 "Helvetica Neue",Arial,sans-serif;cursor:pointer}
+ .main:disabled{background:#e4e8ee;color:#7a8594;cursor:default}
+ #note{min-height:26px;margin:16px 0 0;font-weight:560;color:#125e38}
+ #empty{display:grid;place-items:center;min-height:420px}
+ .open #empty,body:not(.open) #detail{display:none}
+ dialog{border:0;border-radius:18px;padding:32px 34px;width:480px;box-shadow:0 26px 70px #17202c55;color:inherit}
+ dialog::backdrop{background:#17202c73}
+ dialog p{margin:10px 0 26px}dialog div{display:flex;gap:12px}
+ dialog button{flex:1;font:640 19px/1.4 "Helvetica Neue",Arial,sans-serif;padding:15px;border-radius:12px;border:1px solid #c6cdd8;background:#fff;color:inherit;cursor:pointer}
+ dialog #confirm{background:#2856ef;border-color:#2856ef;color:#fff}
+</style>
+<nav><span class="logo">Stockroom</span><span class="muted">Mia Park &nbsp;/&nbsp; Receiving desk</span></nav>
+<main>
+ <section>
+  <h1>Today's deliveries</h1>
+  <button class="item" id="delivery"><span><b>Blue mugs</b><span class="muted">Delivery D-204</span></span><span class="tag" id="status"></span></button>
+  <div class="item"><span><b>Glass jars</b><span class="muted">Delivery D-203</span></span><span class="tag good">Received</span></div>
+  <div class="item"><span><b>Tea towels</b><span class="muted">Delivery D-198</span></span><span class="tag good">Received</span></div>
+ </section>
+ <section>
+  <div id="empty" class="muted">Open a delivery to check it.</div>
+  <div id="detail">
+   <div class="head"><h2>Blue mugs</h2><span class="muted">Delivery D-204</span></div>
+   <span class="muted">From Harbour Pottery</span>
+   <div class="facts">
+    <div><span class="muted">Expected</span><b>3 boxes</b></div>
+    <div><span class="muted">Counted</span><b id="counted"></b></div>
+    <div><span class="muted">In stock</span><b id="stock"></b></div>
+   </div>
+   <span class="muted">Tap each box as you find it</span>
+   <div class="boxes" id="boxes"><button id="box1">Box 1</button><button id="box2">Box 2</button><button id="box3">Box 3</button></div>
+   <button class="main" id="receive">Receive delivery</button>
+   <p id="note" aria-live="polite"></p>
+  </div>
+ </section>
+</main>
+<dialog id="ask" aria-labelledby="question">
+ <h2 id="question">Receive 3 boxes?</h2>
+ <p class="muted">Stock changes as soon as you confirm.</p>
+ <div><button id="cancel">Cancel</button><button id="confirm">Confirm</button></div>
+</dialog>
+<script>
+ const $=s=>document.querySelector(s),key="stockroom.D-204";
+ const found=new Set();
+ function paint(){
+   const done=localStorage.getItem(key)==="received";
+   if(done)document.body.classList.add("open");
+   $("#status").textContent=done?"Received":"To check";
+   $("#status").classList.toggle("good",done);
+   for(const n of [1,2,3]){const b=$("#box"+n),on=done||found.has(n);b.setAttribute("aria-pressed",on);b.disabled=done;b.textContent=(on?"✓ ":"")+"Box "+n}
+   $("#counted").textContent=(done?3:found.size)+" of 3";
+   $("#stock").textContent=(done?15:12)+" boxes";
+   $("#receive").disabled=done||found.size<3;
+   $("#receive").textContent=done?"Delivery received":"Receive delivery";
+   $("#note").textContent=done?"Received by Mia Park":"";
+ }
+ $("#delivery").onclick=()=>document.body.classList.add("open");
+ for(const n of [1,2,3])$("#box"+n).onclick=()=>{found.has(n)?found.delete(n):found.add(n);paint()};
+ $("#receive").onclick=()=>$("#ask").showModal();
+ $("#cancel").onclick=()=>$("#ask").close();
+ $("#confirm").onclick=()=>{localStorage.setItem(key,"received");$("#ask").close();paint()};
+ paint();
+</script>
+</html>

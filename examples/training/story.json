@@ -1,0 +1,112 @@
+{
+  "id": "Training",
+  "product": "Stockroom",
+  "title": "Receive a delivery, step by step",
+  "fixture": "index.html",
+  "scenes": [
+    {
+      "label": { "en": "Receiving desk", "hi": "रिसीविंग डेस्क" },
+      "caption": {
+        "en": "Count first, then receive.",
+        "hi": "पहले गिनें, फिर रिसीव करें।"
+      },
+      "steps": [
+        { "en": "Open the delivery", "hi": "डिलीवरी खोलें" },
+        { "en": "Tap each box you find", "hi": "जो बॉक्स मिले, उसे दबाएँ" },
+        { "en": "Check the count", "hi": "गिनती जाँचें" },
+        { "en": "Receive and confirm", "hi": "रिसीव करके पक्का करें" }
+      ],
+      "expect": { "#status": "To check" },
+      "lines": [
+        {
+          "step": 1,
+          "en": "Open the delivery that is marked To check.",
+          "hi": "जिस डिलीवरी पर To check लिखा है, उसे खोलिए।",
+          "hiSpeak": "जिस डिलीवरी पर टू चेक लिखा है, उसे खोलिए।",
+          "acts": [
+            {
+              "click": "#delivery",
+              "expect": { "#counted": "0 of 3", "#stock": "12 boxes" }
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "en": "Find the boxes one by one, and tap each box as you count it.",
+          "hi": "एक एक करके बॉक्स ढूँढिए, और गिनते समय हर बॉक्स को दबाइए।",
+          "acts": [
+            {
+              "click": "#box1",
+              "expect": { "#counted": "1 of 3" },
+              "around": ".boxes"
+            },
+            {
+              "click": "#box2",
+              "expect": { "#counted": "2 of 3" },
+              "around": ".boxes"
+            },
+            {
+              "click": "#box3",
+              "expect": { "#counted": "3 of 3" },
+              "around": ".boxes"
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "en": "The count must match the number expected.",
+          "hi": "गिनती उतनी ही होनी चाहिए जितने बॉक्स आने थे।",
+          "acts": [
+            {
+              "focus": ".facts",
+              "label": { "en": "3 expected, 3 counted", "hi": "3 आने थे, 3 मिले" }
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "en": "Press Receive delivery, then confirm.",
+          "hi": "Receive delivery दबाइए, फिर Confirm दबाइए।",
+          "hiSpeak": "रिसीव डिलीवरी दबाइए, फिर कन्फ़र्म दबाइए।",
+          "acts": [
+            {
+              "click": "#receive",
+              "expect": { "#question": "Receive 3 boxes?" }
+            },
+            {
+              "click": "#confirm",
+              "expect": { "#status": "Received", "#stock": "15 boxes" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": { "en": "Check", "hi": "जाँच" },
+      "caption": {
+        "en": "Stock went from 12 boxes to 15.",
+        "hi": "स्टॉक 12 बॉक्स से 15 हो गया।"
+      },
+      "reload": true,
+      "expect": { "#status": "Received", "#stock": "15 boxes" },
+      "lines": [
+        {
+          "en": "Open the page again. The three boxes are in stock, with your name on the receipt.",
+          "hi": "पेज फिर से खोलिए। तीनों बॉक्स स्टॉक में हैं, और रसीद पर आपका नाम है।",
+          "acts": [
+            {
+              "focus": ".facts div:nth-child(3)",
+              "around": ".facts",
+              "label": { "en": "3 boxes added", "hi": "3 बॉक्स जुड़े" }
+            },
+            {
+              "focus": "#note",
+              "around": "#boxes",
+              "expect": { "#note": "Received by Mia Park" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

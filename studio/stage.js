@@ -41,6 +41,10 @@ window.load = async (files) => {
   );
   await document.fonts.ready;
 };
+window.forget = (keep) => {
+  for (const key of Object.keys(pics))
+    if (!keep.includes(key)) delete pics[key];
+};
 function box(x, y, a, b, r, c) {
   g.beginPath();
   g.roundRect(x, y, a, b, r);

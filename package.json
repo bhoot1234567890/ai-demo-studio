@@ -9,7 +9,7 @@
     "capture": "bun studio/capture.ts",
     "preview": "bun scripts/run.ts preview",
     "demo": "bun scripts/run.ts render",
-    "verify": "cd studio && bun verify.ts Quickstart exports --decode",
+    "verify": "bun scripts/run.ts verify",
     "factory": "cd studio && bun finish.ts Sales all && bun verify.ts Sales exports --decode",
     "library": "cd studio && bun library.ts",
     "test": "bun test tests",
