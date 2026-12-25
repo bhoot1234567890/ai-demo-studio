@@ -4,7 +4,7 @@ Make a product video from one interaction you can prove. An AI coding agent help
 
 [![Proofroom demo showing a magazine cover with an approval button](examples/showcase/cover.jpg)](examples/showcase/Proofroom.en.mp4)
 
-**Watch the 20-second example**  ·  [English MP4](examples/showcase/Proofroom.en.mp4)  ·  [Hindi MP4](examples/showcase/Proofroom.hi.mp4)  ·  [Story and assertions](examples/proofroom/story.json)
+**Watch the 18-second example**  ·  [English MP4](examples/showcase/Proofroom.en.mp4)  ·  [Hindi MP4](examples/showcase/Proofroom.hi.mp4)  ·  [Story and assertions](examples/proofroom/story.json)
 
 The sample starts with three pending magazine proofs. A reviewer approves one cover. The browser checks that two remain and reloads the page to verify who approved version three. Everything runs against a tiny local app included here.
 
@@ -19,16 +19,18 @@ bun run setup
 bun run demo
 ```
 
-Setup downloads pinned dependencies, Chromium and the Kokoro model. The sample renders locally after setup without a model API key or a paid account. Both versions share English UI graphics. Each has its own voice, selectable subtitle track and SRT file.
+Setup downloads pinned dependencies, Chromium and the Kokoro model. The sample renders locally after setup without a model API key or a paid account. Each language has its own voice, timing, on-screen words, selectable subtitle track and SRT file.
+
+[The training example](examples/showcase/Training.en.mp4) runs 21 seconds and adds a checklist beside the page, several clicks in one scene and a confirmation dialog: [story](examples/training/story.json) · [English](examples/showcase/Training.en.mp4) · [Hindi](examples/showcase/Training.hi.mp4).
 
 | Open this output | What to check |
 | --- | --- |
-| `studio/exports/Quickstart.en.mp4` | The cursor lands on the same button the browser clicked |
-| `studio/exports/Quickstart.hi.mp4` | The second language fits the same picture edit |
-| `studio/review/evidence.json` | Ten UI assertions, capture hashes and target coordinates |
-| `studio/exports/Quickstart.en.srt` | Editable caption text and timing |
+| `studio/exports/Proofroom.en.mp4` | The cursor lands on the same button the browser clicked |
+| `studio/exports/Proofroom.hi.mp4` | The Hindi words and timing match the Hindi voice |
+| `studio/captures/Proofroom/evidence.json` | Ten UI assertions, capture hashes and target coordinates |
+| `studio/exports/Proofroom.en.srt` | Editable caption text and timing |
 
-For a silent rehearsal, use `bun run setup:visual` and `bun run preview`. Inspect `studio/review/Q1-focus.png` through `Q4-focus.png` before spending time on narration.
+For a silent rehearsal, use `bun run setup:visual` and `bun run preview`. Inspect `studio/review/Proofroom-en-*.png` and `Proofroom-hi-*.png` before spending time on narration. Every target, click result and scene ending has one frame.
 
 ## Use an agent
 
@@ -36,13 +38,15 @@ Open this checkout in your coding agent and give it [the skill](SKILL.md) and th
 
 > Follow SKILL.md. Walk through the local Proofroom app and explain one decision in under 25 seconds. Keep the evidence for each claim. Give me a shorter opening, run the rehearsal, inspect every crop, render both languages and verify the exports. Show what you changed and where the proof is.
 
-To film your own product, start with [the recording guide](docs/recording.md). Copy the story file, give it an isolated loopback URL and replace the assertions, narration and camera coordinates. Keep customer data, credentials and live integrations out of the recording.
+To film your own product, start with [the recording guide](docs/recording.md). Copy a story file, give it an isolated loopback URL and replace the checks, lines and acts. Keep customer data, credentials and live integrations out of the recording.
 
 ```sh
 bun run preview ./local-demo.json
 bun run demo ./local-demo.json
-bun run audit Quickstart
+bun run audit <id>
 ```
+
+Each story names its own files by its `id`. Give every scene its spoken lines and what happens during them. The voice sets the length of each scene and the camera follows each click. The story file needs no scene durations or camera coordinates.
 
 The agent works from a brief and a visible result. The renderer takes a reviewed script. Running it never calls an LLM. Local speech synthesis is the model step in the render.
 
@@ -52,7 +56,7 @@ The agent works from a brief and a visible result. The renderer takes a reviewed
 | --- | --- |
 | [Research and tool comparisons](docs/research.md) | When to use a capture plugin, Playwright, a motion framework or a transcript editor |
 | [Agent prompts](docs/prompts.md) | Brief, research, rehearsal, edit, translation, review and recut |
-| [Recording your own app](docs/recording.md) | Script format, real assertions, camera math, masking, motion and narration |
+| [Recording your own app](docs/recording.md) | Story format, real assertions, camera, checklist, narration and reuse |
 | [Factory case study](docs/factory-playbook.md) | A buyer order across a web console, Copilot, Android stations and dispatch |
 | [Production studio](studio/README.md) | Eleven longer examples, rebranding, music, chapters and selective rendering |
 | [Checks and troubleshooting](docs/verification.md) | Decode checks, caption timing, OCR, failed takes and delivery |
@@ -78,7 +82,7 @@ The library command is a longer CPU job. It assembles 22 captioned videos and an
 ```sh
 bun run test
 bun run verify
-bun run audit Quickstart --ocr
+bun run audit Proofroom --ocr
 ```
 
-Tests run without a model. Verification expects a completed Quickstart render. The optional OCR pass needs Tesseract. Keep the approved, small examples in `examples/showcase/`. Build intermediates, proof logs and fresh captures stay outside Git. See [how to review the final frames](docs/verification.md).
+Tests run without a model. Verification expects a completed Proofroom render; pass another id to `bun studio/verify.ts`. The optional OCR pass needs Tesseract. Keep the approved, small examples in `examples/showcase/`. Build intermediates, proof logs and fresh captures stay outside Git. See [how to review the final frames](docs/verification.md).

@@ -1,0 +1,26 @@
+1
+00:00:00,410 --> 00:00:02,978
+Open the delivery that
+is marked To check.
+
+2
+00:00:03,038 --> 00:00:07,006
+Find the boxes one by one,
+and tap each box as you count it.
+
+3
+00:00:08,276 --> 00:00:10,684
+The count must match
+the number expected.
+
+4
+00:00:10,770 --> 00:00:13,176
+Press Receive delivery, then confirm.
+
+5
+00:00:15,377 --> 00:00:17,859
+Open the page again. The three boxes are
+
+6
+00:00:17,859 --> 00:00:20,341
+in stock, with your name on the receipt.
